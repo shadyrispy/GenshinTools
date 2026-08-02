@@ -69,7 +69,7 @@ export function BuildsDefaultPresetPrompt() {
 
   return (
     <ResponsiveDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-      <ResponsiveDialogContent className="md:max-w-md">
+      <ResponsiveDialogContent className="md:max-w-md max-h-[80dvh]">
         <ResponsiveDialogHeader className="space-y-4 text-center sm:text-center">
           <div className="flex justify-center pt-2">
             <div className="relative">
