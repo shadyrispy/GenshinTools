@@ -22,7 +22,7 @@ export function FilterChip({
       className={cn(
         // Chips collapse to icon-only below `sm` (labels are `hidden sm:inline`),
         // so a 44x44 minimum keeps them tappable without eating extra rows.
-        "inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full text-xs leading-none font-medium transition-all border max-sm:min-h-11 max-sm:min-w-11 max-sm:px-3",
+        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs leading-none font-medium transition-all border max-sm:min-h-11 max-sm:min-w-11 max-sm:px-3 max-sm:justify-center",
         scheme
           ? active
             ? scheme.active

@@ -165,8 +165,19 @@ export function AppBar({
     // between panes produces a bogus delta and the bar flickers.
     const lastOffsets = new WeakMap<EventTarget, number>();
 
+    // Dialogs, drawers, dropdowns and selects all render their own scrollable
+    // bodies. Capture-phase listening sees those too, and scrolling a dropdown
+    // must not hide the bar underneath it.
+    const OVERLAY_SELECTOR = [
+      '[role="dialog"]',
+      '[role="alertdialog"]',
+      "[data-radix-popper-content-wrapper]",
+      "[data-vaul-drawer]",
+    ].join(",");
+
     const handleScroll = (event: Event) => {
       const target = event.target;
+      if (target instanceof Element && target.closest(OVERLAY_SELECTOR)) return;
       const currentScrollY =
         target instanceof HTMLElement ? target.scrollTop : window.scrollY;
       const key: EventTarget = target ?? window;
