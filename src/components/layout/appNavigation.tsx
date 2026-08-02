@@ -60,6 +60,7 @@ export const getNavigationConfig = (
     label: t.ui("app.navAccountData"),
     href: "/account-data",
     icon: Users,
+    shortLabel: t.ui("navigation.navAccountDataShort"),
     children: [
       {
         label: t.ui("accountData.characters"),

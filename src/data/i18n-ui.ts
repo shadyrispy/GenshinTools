@@ -2055,6 +2055,12 @@ export const i18nUiData = {
   navigation: {
     /** Accessible name for the mobile bottom navigation bar. */
     sections: { en: "Sections", zh: "功能分区" },
+    /**
+     * Bottom-bar label for Account Data. Five items share a 375px viewport
+     * (~67px of text each) and "Account Data" is the only section name that
+     * doesn't fit — every other label is already short enough.
+     */
+    navAccountDataShort: { en: "Account", zh: "账号数据" },
     configure: { en: "Character Builds", zh: "角色配装" },
     computeFilters: {
       en: "Artifact Filters",
