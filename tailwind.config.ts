@@ -2,6 +2,23 @@ import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 import tailwindcssAnimate from "tailwindcss-animate";
 
+const safeAreaPlugin = plugin(({ addUtilities }) => {
+  addUtilities({
+    ".safe-area-top": { paddingTop: "env(safe-area-inset-top)" },
+    ".safe-area-right": { paddingRight: "env(safe-area-inset-right)" },
+    ".safe-area-bottom": { paddingBottom: "env(safe-area-inset-bottom)" },
+    ".safe-area-left": { paddingLeft: "env(safe-area-inset-left)" },
+    ".safe-area-inset": {
+      paddingTop: "env(safe-area-inset-top)",
+      paddingRight: "env(safe-area-inset-right)",
+      paddingBottom: "env(safe-area-inset-bottom)",
+      paddingLeft: "env(safe-area-inset-left)",
+    },
+    ".pb-safe": { paddingBottom: "env(safe-area-inset-bottom)" },
+    ".pt-safe": { paddingTop: "env(safe-area-inset-top)" },
+  });
+});
+
 const wideContainerPlugin = plugin(({ addComponents }) => {
   addComponents({
     ".wide-container": {
@@ -189,5 +206,5 @@ export default {
       },
     },
   },
-  plugins: [tailwindcssAnimate, wideContainerPlugin],
+  plugins: [tailwindcssAnimate, safeAreaPlugin, wideContainerPlugin],
 } satisfies Config;

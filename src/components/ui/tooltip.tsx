@@ -2,10 +2,9 @@ import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 
 import { cn } from "@/lib/utils"
+import { useIsTouch } from "@/hooks/useMediaQuery"
 
 const TooltipProvider = TooltipPrimitive.Provider
-
-const Tooltip = TooltipPrimitive.Root
 
 const TooltipTrigger = TooltipPrimitive.Trigger
 
@@ -26,5 +25,67 @@ const TooltipContent = React.forwardRef<
   </TooltipPrimitive.Portal>
 ))
 TooltipContent.displayName = TooltipPrimitive.Content.displayName
+
+/**
+ * TouchTooltip - On touch devices there is no hover, so the tooltip cannot open
+ * on hover. For triggers that have no own click handler we toggle the tooltip on
+ * tap. If the trigger (or its asChild child) already owns a click handler (e.g. it
+ * opens a drawer or navigates), we leave that handler untouched and keep the
+ * tooltip inert, so the underlying interaction still works exactly as on desktop.
+ */
+function TouchTooltip({
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) {
+  const [open, setOpen] = React.useState(false)
+  const cloned = React.Children.map(children, (child) => {
+    if (React.isValidElement(child) && child.type === TooltipTrigger) {
+      const trigger = child as React.ReactElement<{
+        onClick?: (e: React.MouseEvent) => void
+        asChild?: boolean
+        children?: React.ReactNode
+      }>
+      // A trigger that already handles its own click (incl. an asChild child with
+      // its own onClick, e.g. a card that opens a drawer) must not be hijacked.
+      const innerChild = trigger.props.asChild
+        ? trigger.props.children
+        : undefined
+      const innerHasClick =
+        React.isValidElement(innerChild) &&
+        typeof (innerChild.props as { onClick?: unknown }).onClick ===
+          "function"
+      if (
+        typeof trigger.props.onClick === "function" ||
+        innerHasClick
+      ) {
+        return child
+      }
+      return React.cloneElement(trigger, {
+        onClick: (e: React.MouseEvent) => {
+          setOpen((v) => !v)
+        },
+      })
+    }
+    return child
+  })
+  return (
+    <TooltipPrimitive.Root open={open} onOpenChange={setOpen} {...props}>
+      {cloned}
+    </TooltipPrimitive.Root>
+  )
+}
+
+function Tooltip({
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) {
+  const isTouch = useIsTouch()
+  if (isTouch) {
+    return <TouchTooltip {...props}>{children}</TouchTooltip>
+  }
+  return (
+    <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>
+  )
+}
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }

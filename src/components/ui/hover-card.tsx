@@ -2,8 +2,9 @@ import * as React from "react"
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 
 import { cn } from "@/lib/utils"
+import { useIsTouch } from "@/hooks/useMediaQuery"
 
-const HoverCard = HoverCardPrimitive.Root
+const HoverCardRoot = HoverCardPrimitive.Root
 
 const HoverCardTrigger = HoverCardPrimitive.Trigger
 
@@ -25,5 +26,65 @@ const HoverCardContent = React.forwardRef<
   </HoverCardPrimitive.Portal>
 ))
 HoverCardContent.displayName = HoverCardPrimitive.Content.displayName
+
+/**
+ * TouchHoverCard - No hover on touch devices, so the card opens on trigger tap
+ * instead. For triggers that have no own click handler we toggle the card on tap.
+ * If the trigger (or its asChild child) already owns a click handler (e.g. it
+ * opens a drawer or navigates) we leave it untouched and keep the card inert, so
+ * the underlying interaction still works exactly as on desktop.
+ */
+function TouchHoverCard({
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root>) {
+  const [open, setOpen] = React.useState(false)
+  const cloned = React.Children.map(children, (child) => {
+    if (React.isValidElement(child) && child.type === HoverCardTrigger) {
+      const trigger = child as React.ReactElement<{
+        onClick?: (e: React.MouseEvent) => void
+        asChild?: boolean
+        children?: React.ReactNode
+      }>
+      // A trigger that already handles its own click (incl. an asChild child with
+      // its own onClick, e.g. a card that opens a drawer) must not be hijacked.
+      const innerChild = trigger.props.asChild
+        ? trigger.props.children
+        : undefined
+      const innerHasClick =
+        React.isValidElement(innerChild) &&
+        typeof (innerChild.props as { onClick?: unknown }).onClick ===
+          "function"
+      if (
+        typeof trigger.props.onClick === "function" ||
+        innerHasClick
+      ) {
+        return child
+      }
+      return React.cloneElement(trigger, {
+        onClick: (e: React.MouseEvent) => {
+          setOpen((v) => !v)
+        },
+      })
+    }
+    return child
+  })
+  return (
+    <HoverCardRoot open={open} onOpenChange={setOpen} {...props}>
+      {cloned}
+    </HoverCardRoot>
+  )
+}
+
+function HoverCard({
+  children,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root>) {
+  const isTouch = useIsTouch()
+  if (isTouch) {
+    return <TouchHoverCard {...props}>{children}</TouchHoverCard>
+  }
+  return <HoverCardRoot {...props}>{children}</HoverCardRoot>
+}
 
 export { HoverCard, HoverCardTrigger, HoverCardContent }

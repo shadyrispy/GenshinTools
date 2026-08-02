@@ -11,6 +11,7 @@ import { render, screen } from "../../utils/render";
 
 vi.mock("@/hooks/useMediaQuery", () => ({
   useMediaQuery: () => false,
+  useIsTouch: () => false,
 }));
 
 // TeamRosterCard reads characterStats/weaponStats from props, not from

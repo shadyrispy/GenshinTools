@@ -18,6 +18,9 @@ vi.mock("@/hooks/useMediaQuery", () => ({
     }
     return false;
   },
+  // Desktop by default in tests (touch=false) so tooltip/hover-card render their
+  // hover (non-touch) variants — matches the module's real export surface.
+  useIsTouch: () => false,
 }));
 
 interface TestItem extends TierItemData {

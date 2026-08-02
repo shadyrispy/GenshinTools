@@ -1,0 +1,26 @@
+{
+  "name": "GGArtifact — 原神圣遗物优化器",
+  "short_name": "GGArtifact",
+  "description": "Optimize artifacts, builds, and team damage for Genshin Impact. 原神圣遗物评分、配装优化、队伍伤害计算。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#1a0a2e",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -347,7 +347,7 @@ export function AppBar({
           size="icon"
           aria-label={t.ui("accountSystem.accountMenu")}
           className={cn(
-            "h-9 w-9 rounded-full p-0 hover:bg-transparent",
+            "h-11 w-11 sm:h-9 sm:w-9 rounded-full p-0 hover:bg-transparent",
             isAuthenticated ? "[&_svg]:size-7" : "[&_svg]:size-5",
             trailingMargin && "2xl:mr-4"
           )}
@@ -441,7 +441,7 @@ export function AppBar({
     <>
       <Button
         variant="outline"
-        className="h-9 gap-2 px-3"
+        className="h-11 min-w-11 sm:h-9 sm:min-w-0 gap-2 px-3"
         aria-label={t.ui("app.language")}
         onClick={toggleLanguage}
       >
@@ -470,7 +470,7 @@ export function AppBar({
       ) : (
         <Button
           variant="outline"
-          className="h-9 gap-2 px-3 2xl:mr-4"
+          className="h-11 min-w-11 sm:h-9 sm:min-w-0 gap-2 px-3 2xl:mr-4"
           onClick={() => void handleSignIn()}
           disabled={isAccountLoading}
         >
@@ -499,7 +499,11 @@ export function AppBar({
             {/* Mobile Menu */}
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="xl:hidden -ml-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="xl:hidden -ml-2 h-11 w-11"
+                >
                   <Menu className="h-5 w-5" />
                   <span className="sr-only">Menu</span>
                 </Button>

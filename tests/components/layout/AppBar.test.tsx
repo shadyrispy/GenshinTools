@@ -237,8 +237,10 @@ describe("AppBar", () => {
       name: "accountSystem.accountMenu",
     });
     expect(accountButton).toHaveClass(
-      "h-9",
-      "w-9",
+      "h-11",
+      "w-11",
+      "sm:h-9",
+      "sm:w-9",
       "rounded-full",
       "[&_svg]:size-5"
     );
@@ -366,8 +368,10 @@ describe("AppBar", () => {
       name: "accountSystem.accountMenu",
     });
     expect(accountButton).toHaveClass(
-      "h-9",
-      "w-9",
+      "h-11",
+      "w-11",
+      "sm:h-9",
+      "sm:w-9",
       "rounded-full",
       "p-0",
       "hover:bg-transparent",

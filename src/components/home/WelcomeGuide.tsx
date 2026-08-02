@@ -61,7 +61,7 @@ export default function WelcomeGuide({
     <ResponsiveDialog open onOpenChange={(open) => !open && handleClose()}>
       <ResponsiveDialogContent className="max-w-3xl p-0 gap-0">
         {/* Content area */}
-        <div className="px-6 pt-6 pb-4 flex flex-col overflow-y-auto max-h-[80vh]">
+        <div className="px-4 sm:px-6 pt-6 pb-4 flex flex-col overflow-y-auto overflow-x-hidden w-full max-w-full max-h-[80vh]">
           {step === 0 && (
             <Suspense fallback={<StepLoading />}>
               <StepAccountData t={t} />
@@ -81,7 +81,7 @@ export default function WelcomeGuide({
         </div>
 
         {/* Footer: dots + nav */}
-        <div className="flex items-center justify-between px-6 pb-5 pt-2 border-t border-border/50">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 pb-5 pt-2 border-t border-border/50">
           <Button
             variant="ghost"
             size="sm"
@@ -148,7 +148,7 @@ function StepAccountData({ t }: StepProps) {
       <div className="mb-3">
         {/* Amber-outlined box with the real action buttons */}
         <div className="flex justify-center mb-2">
-          <div className="inline-flex items-center gap-2 rounded-lg border-2 border-amber-500/50 bg-amber-500/5 px-4 py-2">
+          <div className="inline-flex flex-wrap justify-center items-center gap-2 rounded-lg border-2 border-amber-500/50 bg-amber-500/5 px-4 py-2 max-w-full">
             <Button
               variant="outline"
               size="sm"
@@ -246,7 +246,7 @@ function StepTeams({ t }: StepProps) {
       <div className="mb-3">
         {/* Amber-outlined box with action buttons */}
         <div className="flex justify-center mb-2">
-          <div className="inline-flex items-center gap-2 rounded-lg border-2 border-amber-500/50 bg-amber-500/5 px-4 py-2">
+          <div className="inline-flex flex-wrap justify-center items-center gap-2 rounded-lg border-2 border-amber-500/50 bg-amber-500/5 px-4 py-2 max-w-full">
             <Button
               variant="outline"
               size="sm"
@@ -273,7 +273,7 @@ function StepTeams({ t }: StepProps) {
 
         {/* Example team grid — 4×3: character + weapon + artifact */}
         <div className="flex justify-center mb-2">
-          <div className="inline-grid grid-cols-4 gap-2 pointer-events-none select-none justify-items-center rounded-lg border-2 border-amber-500/50 p-2">
+          <div className="inline-grid grid-cols-4 gap-2 pointer-events-none select-none justify-items-center rounded-lg border-2 border-amber-500/50 p-2 max-w-full w-full">
             {(
               [
                 ["mavuika", "a_thousand_blazing_suns", "obsidian_codex"],
@@ -326,7 +326,7 @@ function StepHelp({ t }: StepProps) {
       <div className="flex-1 flex items-center justify-center">
         <div className="p-4 rounded-lg bg-muted/50 border border-border">
           {/* Simulated top-right action bar */}
-          <div className="flex items-center gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2 mb-3">
             <Button
               variant="outline"
               size="sm"
@@ -349,7 +349,7 @@ function StepHelp({ t }: StepProps) {
           </div>
 
           {/* Simulated open dropdown menu */}
-          <div className="ml-auto w-fit rounded-md border border-border bg-popover shadow-md p-1 space-y-0.5">
+          <div className="ml-auto w-fit max-w-full rounded-md border border-border bg-popover shadow-md p-1 space-y-0.5">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-sm border-2 border-amber-500/60 bg-amber-500/10">
               <HelpCircle className="size-4 text-primary" />
               <span className="text-sm font-medium">

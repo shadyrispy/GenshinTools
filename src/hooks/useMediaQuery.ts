@@ -43,3 +43,14 @@ export function useMediaQuery(query: string): boolean {
 
   return matches;
 }
+
+/**
+ * useIsTouch - Returns true on devices without a precise hover-capable pointer
+ * (phones/tablets). Used to degrade hover-only UI (Tooltip/HoverCard) to tap.
+ *
+ * @example
+ * const isTouch = useIsTouch();
+ */
+export function useIsTouch(): boolean {
+  return useMediaQuery("(hover: none)");
+}

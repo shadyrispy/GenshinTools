@@ -18,6 +18,7 @@ import { render, screen } from "../../utils/render";
 
 vi.mock("@/hooks/useMediaQuery", () => ({
   useMediaQuery: () => false,
+  useIsTouch: () => false,
 }));
 
 const mockCharStats = {
