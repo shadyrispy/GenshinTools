@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
+  ResponsiveDialogTitle,
 } from "@/components/ui/responsive-dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -60,6 +61,15 @@ export default function WelcomeGuide({
   return (
     <ResponsiveDialog open onOpenChange={(open) => !open && handleClose()}>
       <ResponsiveDialogContent className="max-w-3xl p-0 gap-0">
+        {/*
+          Visually hidden, but required: without a DialogTitle Radix logs an
+          a11y error and the modal is announced as an unnamed dialog. The
+          visible headings live inside each step, so showing this one too
+          would duplicate them.
+        */}
+        <ResponsiveDialogTitle className="sr-only">
+          {t.ui("greeting.dialogTitle")}
+        </ResponsiveDialogTitle>
         {/* Content area */}
         <div className="px-4 sm:px-6 pt-6 pb-4 flex flex-col overflow-y-auto overflow-x-hidden w-full max-w-full max-h-[80vh]">
           {step === 0 && (

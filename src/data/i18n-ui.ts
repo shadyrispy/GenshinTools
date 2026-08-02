@@ -2528,6 +2528,12 @@ export const i18nUiData = {
   },
   greeting: {
     getStarted: { en: "Get Started", zh: "使用教程" },
+    /**
+     * Accessible name for the welcome dialog. Rendered visually hidden: the
+     * dialog's own steps carry the visible headings, but Radix requires a
+     * DialogTitle for the modal to be announced at all.
+     */
+    dialogTitle: { en: "Getting started guide", zh: "使用教程引导" },
     // Step 1: Account Data
     step1ActionHint: {
       en: "Import data via Account Management on the Account Data page. Recommended: bundled GOOD Scanner. Also supports other tools or UID import.",
