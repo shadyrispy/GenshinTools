@@ -55,7 +55,7 @@ export function FilterChipGroup<T>({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="text-sm font-medium text-foreground bg-background/30 hover:bg-background/50 border border-border px-3 py-0.5 rounded-md shrink-0"
+            className="text-sm font-medium text-foreground bg-background/30 hover:bg-background/50 border border-border px-3 py-0.5 rounded-md shrink-0 max-sm:min-h-11"
           >
             {label} {expanded ? "<" : ">"}
           </button>

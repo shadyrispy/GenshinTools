@@ -47,7 +47,9 @@ const WeightedSelectTrigger = React.forwardRef<
   return (
     <div
       className={cn(
-        "flex h-7 items-center rounded-md border border-input shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring hover:brightness-110 transition-all",
+        // 28px is fine for a mouse but far below the comfortable touch target,
+        // so the whole chip grows to 40px below `sm`.
+        "flex h-7 max-sm:h-10 items-center rounded-md border border-input shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring hover:brightness-110 transition-all",
         // Gradient background
         "bg-gradient-select",
         className
@@ -64,7 +66,7 @@ const WeightedSelectTrigger = React.forwardRef<
       </SelectPrimitive.Trigger>
 
       {/* Vertical Divider */}
-      <div className="h-4 w-px bg-white/10 mx-0.5" />
+      <div className="h-4 max-sm:h-6 w-px bg-white/10 mx-0.5" />
 
       {/* Weight Trigger */}
       <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
@@ -73,7 +75,9 @@ const WeightedSelectTrigger = React.forwardRef<
             type="button"
             onClick={handleWeightClick}
             className={cn(
-              "h-full px-1.5 flex items-center justify-center text-xs font-mono transition-colors hover:bg-white/10 rounded-r-md min-w-[2rem]",
+              // Weight is the most-tapped affordance on this chip — give it a
+              // 44px-wide hit area on touch viewports.
+              "h-full px-1.5 max-sm:px-2 flex items-center justify-center text-xs max-sm:text-sm font-mono transition-colors hover:bg-white/10 rounded-r-md min-w-[2rem] max-sm:min-w-11",
               getWeightColor(weight)
             )}
           >

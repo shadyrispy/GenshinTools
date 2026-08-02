@@ -39,12 +39,43 @@ function TouchHoverCard({
   ...props
 }: React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Root>) {
   const [open, setOpen] = React.useState(false)
+  const triggerRef = React.useRef<HTMLElement | null>(null)
+
+  // A tap-opened hover card has no "hover out" to close it. Unlike a tooltip its
+  // content is interactive (links, nested controls), so there is no auto-dismiss
+  // timer — only an outside tap closes it.
+  React.useEffect(() => {
+    if (!open) return
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target
+      if (!(target instanceof Node)) return
+      // Taps on the trigger are handled by its onClick toggle below.
+      if (triggerRef.current?.contains(target)) return
+      // The content is portalled outside this subtree; keep it open while the
+      // user interacts with it.
+      if (
+        target instanceof Element &&
+        target.closest("[data-radix-popper-content-wrapper]")
+      )
+        return
+      setOpen(false)
+    }
+    document.addEventListener("pointerdown", handlePointerDown, {
+      capture: true,
+    })
+    return () =>
+      document.removeEventListener("pointerdown", handlePointerDown, {
+        capture: true,
+      })
+  }, [open])
+
   const cloned = React.Children.map(children, (child) => {
     if (React.isValidElement(child) && child.type === HoverCardTrigger) {
       const trigger = child as React.ReactElement<{
         onClick?: (e: React.MouseEvent) => void
         asChild?: boolean
         children?: React.ReactNode
+        ref?: React.Ref<HTMLElement>
       }>
       // A trigger that already handles its own click (incl. an asChild child with
       // its own onClick, e.g. a card that opens a drawer) must not be hijacked.
@@ -61,10 +92,15 @@ function TouchHoverCard({
       ) {
         return child
       }
+      const existingRef = trigger.props.ref
       return React.cloneElement(trigger, {
-        onClick: (e: React.MouseEvent) => {
-          setOpen((v) => !v)
+        ref: (node: HTMLElement | null) => {
+          triggerRef.current = node
+          if (typeof existingRef === "function") existingRef(node)
+          else if (existingRef)
+            (existingRef as React.RefObject<HTMLElement | null>).current = node
         },
+        onClick: () => setOpen((v) => !v),
       })
     }
     return child

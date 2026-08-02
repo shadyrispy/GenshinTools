@@ -13,7 +13,7 @@ import {
   Palette,
   Settings,
 } from "lucide-react";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { getLogtoAccountCenterSecurityUrl } from "@/cloud/authConfig";
@@ -133,7 +133,6 @@ export function AppBar({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const lastScrollY = useRef(0);
   const isExpandedActionBar = useMediaQuery("(min-width: 640px)");
 
   const handleLinkClick = (e: React.MouseEvent, href: string) => {
@@ -151,24 +150,42 @@ export function AppBar({
     });
   };
 
-  // Hide-on-scroll behavior for mobile
+  // Hide-on-scroll behavior for mobile.
+  //
+  // The app shell scrolls inside nested containers (ScrollLayout /
+  // SidebarLayout / WideLayout all render `overflow-y-auto` panes), so
+  // `window.scrollY` stays 0 on most routes. Scroll events do not bubble, but
+  // they *do* capture — so we listen on `document` in the capture phase and
+  // read the scrollTop of whichever element actually scrolled.
   useEffect(() => {
     const SCROLL_THRESHOLD = 10; // Minimum scroll distance to trigger hide/show
+    const HIDE_AFTER = 56; // 56px = h-14, height of the bar itself
 
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrollDelta = currentScrollY - lastScrollY.current;
+    // Each scroll container tracks its own last offset, otherwise switching
+    // between panes produces a bogus delta and the bar flickers.
+    const lastOffsets = new WeakMap<EventTarget, number>();
+
+    const handleScroll = (event: Event) => {
+      const target = event.target;
+      const currentScrollY =
+        target instanceof HTMLElement ? target.scrollTop : window.scrollY;
+      const key: EventTarget = target ?? window;
+      const scrollDelta = currentScrollY - (lastOffsets.get(key) ?? 0);
 
       // Only trigger if scroll exceeds threshold
-      if (Math.abs(scrollDelta) > SCROLL_THRESHOLD) {
-        // Hide when scrolling down, show when scrolling up
-        setIsHidden(scrollDelta > 0 && currentScrollY > 56); // 56px = h-14
-        lastScrollY.current = currentScrollY;
-      }
+      if (Math.abs(scrollDelta) <= SCROLL_THRESHOLD) return;
+
+      lastOffsets.set(key, currentScrollY);
+      // Hide when scrolling down, show when scrolling up
+      setIsHidden(scrollDelta > 0 && currentScrollY > HIDE_AFTER);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    document.addEventListener("scroll", handleScroll, {
+      capture: true,
+      passive: true,
+    });
+    return () =>
+      document.removeEventListener("scroll", handleScroll, { capture: true });
   }, []);
 
   const navItems = getNavigationConfig(t);

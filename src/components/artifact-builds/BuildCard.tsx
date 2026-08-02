@@ -495,9 +495,15 @@ function BuildCardComponent({
         <div className={cn("px-2 py-1.5 md:py-2")}>
           <div className="pt-1 border-t border-border/30">
             <div
-              className={cn("flex items-center justify-center gap-2 md:gap-3")}
+              className={cn(
+                "flex items-center justify-center gap-2 md:gap-3",
+                // Below `sm` the artifact picker + 3-column stat grid can't
+                // both fit on one row once the weight chips grow to touch
+                // size, so stack them and give the grid the full width.
+                "max-sm:flex-col max-sm:items-stretch max-sm:gap-1.5"
+              )}
             >
-              <div className={cn("flex-shrink-0 md:pl-1")}>
+              <div className={cn("flex-shrink-0 md:pl-1 max-sm:self-center")}>
                 <div className="h-full flex items-center justify-center">
                   <ItemPicker
                     type="artifact"
