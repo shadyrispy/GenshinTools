@@ -60,7 +60,7 @@ export function CloudBackupMetadataTable({
           <thead className="text-sky-300">
             <tr>
               <th
-                className="text-left font-semibold px-3 py-2 text-muted-foreground"
+                className="text-left font-semibold px-3 py-2 text-muted-foreground sticky left-0 z-10 bg-[var(--gradient-select)]"
                 rowSpan={2}
               >
                 {t.ui("accountSystem.metadataDataColumn")}
@@ -98,7 +98,7 @@ export function CloudBackupMetadataTable({
                   row.startsGroup && index > 0 && "border-t-2 border-border"
                 )}
               >
-                <td className="px-3 py-2 font-medium">
+                <td className="px-3 py-2 font-medium sticky left-0 bg-[var(--gradient-select)]">
                   <MetadataLabel
                     parts={metadataRowLabelParts(row.kind, t, row.profileId)}
                   />

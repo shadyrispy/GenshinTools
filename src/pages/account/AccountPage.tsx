@@ -83,6 +83,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => void handleSignIn()}
                 disabled={isLoading}
+                className="h-11"
               >
                 <LogIn className="h-4 w-4" />
                 {t.ui("accountSystem.signIn")}

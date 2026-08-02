@@ -140,7 +140,12 @@ function CharacterGrid({
   return (
     <div
       className="grid gap-2 p-2"
-      style={{ gridTemplateColumns: "repeat(auto-fill, minmax(64px, 1fr))" }}
+      // minmax(64px,1fr) yields 5 ~66px columns at 375px — marginal touch
+      // targets. Raising the floor to 88px gives 4 columns (~87px cells)
+      // below ~400px and keeps auto-fill for wider viewports.
+      style={{
+        gridTemplateColumns: "repeat(auto-fill, minmax(min(88px, 100%), 1fr))",
+      }}
     >
       {characters.map((c) => {
         const meta = getCharacterDisplayMeta(c, characterStats?.[c.id]);

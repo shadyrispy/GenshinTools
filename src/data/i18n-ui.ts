@@ -2530,6 +2530,8 @@ export const i18nUiData = {
   },
   greeting: {
     getStarted: { en: "Get Started", zh: "使用教程" },
+    /** Right-aligned escape hatch on the welcome dialog. */
+    skip: { en: "Skip tour", zh: "跳过引导" },
     /**
      * Accessible name for the welcome dialog. Rendered visually hidden: the
      * dialog's own steps carry the visible headings, but Radix requires a
