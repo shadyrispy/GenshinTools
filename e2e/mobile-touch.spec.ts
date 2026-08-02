@@ -32,10 +32,42 @@ function isMobileViewport(page: Page): boolean {
   return size !== null && size.width < 640;
 }
 
-/** Wait for the SPA shell plus its lazy route chunk. */
+/**
+ * Dismiss the first-run onboarding overlay.
+ *
+ * On a fresh profile the app opens a guide (`BuildsDefaultPresetPrompt` waits
+ * 1200ms precisely because "tours start after ~800ms"). Below `lg` that guide
+ * is a vaul Drawer, and Radix marks everything outside an open modal
+ * `aria-hidden="true"`. The bottom nav, filter chips and tabs are all still in
+ * the DOM and correctly sized — but `getByRole` cannot see them, because a
+ * screen reader could not either. Assertions must run against the settled page,
+ * not the onboarding state.
+ *
+ * Escape rather than a Close button: the drawer has no accessible close
+ * control, and Escape is what both Radix Dialog and vaul bind by default.
+ */
+async function dismissOnboarding(page: Page): Promise<void> {
+  const overlay = page.locator('[role="dialog"], [role="alertdialog"]');
+  // The guide is timer-driven, so it can appear *after* networkidle. Poll a
+  // few times rather than dismissing once and hoping.
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if ((await overlay.count()) === 0) {
+      if (attempt > 0) return;
+      // Give the ~800ms timer a chance to fire before declaring it settled.
+      await page.waitForTimeout(500);
+      continue;
+    }
+    await page.keyboard.press("Escape");
+    await expect(overlay).toHaveCount(0, { timeout: 5_000 });
+    return;
+  }
+}
+
+/** Wait for the SPA shell, its lazy route chunk, and first-run onboarding. */
 async function gotoRoute(page: Page, route: string): Promise<void> {
   await page.goto(route);
   await page.waitForLoadState("networkidle");
+  await dismissOnboarding(page);
 }
 
 /**
@@ -119,7 +151,11 @@ test.describe("mobile touch targets", () => {
   });
 
   test("tab triggers are tappable", async ({ page }) => {
-    await gotoRoute(page, "/account-data/triage");
+    // Tier list, not account-data: every account-data tab route renders an
+    // empty state ("Account Data & Builds Required") on the seeded E2E
+    // profile, so its tablist never mounts and the assertion would pass
+    // vacuously. The tier-list element tabs are always present.
+    await gotoRoute(page, "/tier-list/characters");
     const tabs = page.getByRole("tab");
     const checked = await expectTouchTargets(tabs, "tab");
     expect(checked, "expected tabs to be rendered").toBeGreaterThan(0);
