@@ -1,12 +1,14 @@
 # 移动端优化开发任务
 
-## Phase 0: 基础设施 (P0, 预估 2-3 天)
+> 参考: ADR 001 (断点体系), ADR 002 (拖拽优化), ADR 003 (底部导航), ADR 004 (Safe Area), ADR 005 (架构审计)
+
+## Phase 0: 基础设施 (P0, 预估 3-4 天)
 
 ### Task 0.1: 统一断点体系
 - [ ] 创建 `src/lib/breakpoints.ts` 语义化断点 token
 - [ ] 更新 `tailwind.config.ts` 添加语义化断点
-- [ ] 迁移 `useMediaQuery` 调用点(约 10 处)使用 token
-- **文件**: `src/lib/breakpoints.ts`(新), `tailwind.config.ts`, `src/hooks/useMediaQuery.ts`, `src/components/tier-list/TierTable.tsx`, `src/components/team-comp/TeamGrid.tsx`, `src/components/layout/AppBar.tsx`, `src/components/layout/SidebarLayout.tsx`, `src/components/ui/responsive-dialog.tsx`
+- [ ] 迁移所有 `useMediaQuery` 调用点(74 处, 30+ 文件)使用 token
+- **文件**: `src/lib/breakpoints.ts`(新), `tailwind.config.ts`, `src/hooks/useMediaQuery.ts`, 以及 30+ 组件/页面文件
 
 ### Task 0.2: iOS safe-area 适配
 - [ ] `index.css` 添加 `.safe-area-bottom` / `.safe-area-top` 工具类
@@ -19,6 +21,16 @@
 - [ ] `index.css` 添加 `-webkit-tap-highlight-color` 和 `touch-action`
 - [ ] 确保所有可点击元素最小触摸目标 44px
 - **文件**: `src/index.css`
+
+### Task 0.4: 推广 ResponsiveDialog 模式 (P1, 架构审计 R5 修复)
+- [ ] `ItemPicker.tsx` 改用 ResponsiveDialog 替代手动 useMediaQuery 判断
+- [ ] 审计所有 Dialog 使用场景，确保移动端有 Drawer 回退
+- **文件**: `src/components/shared/ItemPicker.tsx`, `src/components/ui/responsive-dialog.tsx`
+
+### Task 0.5: useMediaQuery 测试辅助函数 (P2, 架构审计 Step 5 修复)
+- [ ] 创建 `src/hooks/useMediaQuery.test.ts` 测试辅助
+- [ ] 提供 mock 媒体查询注入能力
+- **文件**: `src/hooks/useMediaQuery.ts`(修改), `src/hooks/useMediaQuery.test.ts`(新)
 
 ## Phase 1: 导航 (P0, 预估 2-3 天)
 
@@ -75,8 +87,8 @@
 
 | Phase | 任务数 | 预估天数 | 文件改动 |
 |-------|--------|----------|----------|
-| Phase 0: 基础设施 | 3 | 2-3 | 6-8 文件 |
+| Phase 0: 基础设施 | 5 | 3-4 | 30+ 文件 (断点迁移量大) |
 | Phase 1: 导航 | 2 | 2-3 | 2 新建 + 6 修改 |
 | Phase 2: 拖拽优化 | 3 | 2-3 | 1 新建 + 3 修改 |
 | Phase 3: 页面细节 | 5 | 3-5 | 5-6 文件 |
-| **合计** | **13** | **9-14** | **~20 文件** |
+| **合计** | **15** | **10-15** | **~40 文件** |

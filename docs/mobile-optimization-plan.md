@@ -2,6 +2,7 @@
 
 > 基于 `ggartifact.com` 前端分析 + 源码审计，逐页面梳理移动端缺口并给出优化方案。
 > 源码仓库: https://github.com/Anyrainel/GenshinTools
+> 架构审计: 参考 `docs/adr/005-architecture-audit-mobile-compatibility.md` (综合健康评分 6.2/10)
 
 ---
 
@@ -22,7 +23,7 @@
 | `>= 1280px` (xl) | 桌面导航链接显示 | `AppBar.tsx` |
 | `>= 1850px` | 宽屏 icon size 放大 | `TierTable.tsx` |
 
-**问题**: 6 个不同断点分散在 5+ 组件中，无统一 token 管理。
+**问题**: 6 个不同断点分散在 5+ 组件中，无统一 token 管理。架构审计报告确认全项目有 74 处 `useMediaQuery` 调用，使用至少 10 种不同原始断点值(560/640/768/1000/1024/1280/1850/559/649/1023/1279px)，诊断为本项目最严重的架构腐烂风险(R4: 知识重复/DRY 违反)。
 
 **方案**: 创建 `src/lib/breakpoints.ts` 统一管理断点 token:
 

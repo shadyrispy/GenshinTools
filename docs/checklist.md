@@ -1,5 +1,7 @@
 # 移动端优化验收清单
 
+> 参考: ADR 005 (架构审计) — 综合健康评分目标: 从 6.2/10 提升至 8.5/10
+
 ## 验收标准
 
 每个任务完成后需通过以下检查项。使用 `[x]` 标记完成。
@@ -9,22 +11,35 @@
 ## Phase 0: 基础设施
 
 ### 0.1 统一断点体系
-- [ ] 所有 `useMediaQuery` 调用不再使用魔数字符串
+- [ ] 所有 `useMediaQuery` 调用不再使用魔数字符串(74 处全部迁移)
 - [ ] `breakpoints.ts` 被所有组件引用
 - [ ] `tailwind.config.ts` 断点与 `breakpoints.ts` 一致
+- [ ] 无重复断点定义 (架构审计 R4 修复)
 - [ ] 构建通过: `npm run build`
 - [ ] 类型检查通过: `npm run type-check`
 
 ### 0.2 iOS safe-area 适配
 - [ ] iPhone 12/13/14 Pro 模拟器上底部导航不被遮挡
-- [ ] Drawer 内容区底部不被 Home Indicator 遮挡
-- [ ] Sheet 内容区底部不被 Home Indicator 遮挡
+- [ ] iPhone 刘海屏机型上 Drawer 内容区底部不被 Home Indicator 遮挡
+- [ ] iPhone 刘海屏机型上 Sheet 内容区底部不被 Home Indicator 遮挡
+- [ ] Dynamic Island 机型顶部状态栏不被遮挡
 - [ ] 非 iOS 设备上无副作用
+- [ ] Android 设备上 safe-area 变量回退为 0px
 
 ### 0.3 全局触摸优化
-- [ ] 移动端点击无蓝色高亮闪烁
+- [ ] Android 点击无蓝色高亮闪烁
 - [ ] 所有 `button`/`a` 元素最小 44px 高度
 - [ ] 双指缩放不会触发页面缩放
+- [ ] `touch-action: manipulation` 生效
+
+### 0.4 推广 ResponsiveDialog 模式 (架构审计 R5)
+- [ ] ItemPicker 移动端使用 Drawer 模式
+- [ ] 所有 Dialog 在移动端有 Drawer 回退
+- [ ] 桌面端 Dialog 行为不变
+
+### 0.5 useMediaQuery 测试辅助 (架构审计 Step 5)
+- [ ] 测试可注入 mock 媒体查询结果
+- [ ] 现有测试不受影响
 
 ## Phase 1: 导航
 
@@ -113,3 +128,12 @@
 - [ ] `npm run type-check` 通过
 - [ ] `npm run test` 通过
 - [ ] 无新增依赖
+- [ ] `npm run depcheck` 通过 (依赖边界检查)
+
+### 架构 (ADR 005 审计目标)
+- [ ] 综合健康评分从 6.2/10 提升至 8.5/10 以上
+- [ ] 断点碎片化风险 (R4) 完全消除
+- [ ] 变更传播范围 (R6) 从 30+ 文件降至 1 个文件
+- [ ] 认知负载 (R1) 降低 — 开发者无需记忆魔数断点
+- [ ] 所有 Dialog 组件均提供移动端 Drawer 回退 (R5 修复)
+- [ ] useMediaQuery 可注入测试 (Step 5 修复)
