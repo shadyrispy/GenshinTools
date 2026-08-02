@@ -595,6 +595,8 @@ export const i18nUiData = {
   },
 
   accountData: {
+    /** Accessible name for the mobile section tab bar (AccountData page). */
+    tabs: { en: "Account Data sections", zh: "账号数据分区" },
     characters: { en: "Characters", zh: "角色" },
     inventory: { en: "Inventory", zh: "仓库" },
     recommendations: { en: "Recommendations", zh: "提分推荐" },
