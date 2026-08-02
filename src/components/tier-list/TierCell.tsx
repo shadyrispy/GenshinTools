@@ -30,6 +30,12 @@ interface TierCellProps<T extends TierItemData, K extends string = string> {
   className?: string;
   /** Tour step ID for onboarding spotlight */
   tourStepId?: string;
+  /** Id of the item currently armed in tap-to-place mode */
+  selectedItemId?: string | null;
+  /** Tap on an item — arms/disarms tap-to-place */
+  onSelectItem?: (id: string) => void;
+  /** Tap on this cell — places the armed item here. Undefined = not a valid target. */
+  onPlaceHere?: () => void;
 }
 
 /** Shared styles for tier cells */
@@ -65,6 +71,9 @@ export function TierCell<T extends TierItemData, K extends string = string>({
   displayName,
   className,
   tourStepId,
+  selectedItemId,
+  onSelectItem,
+  onPlaceHere,
 }: TierCellProps<T, K>) {
   // MUST match format expected by TierTable: `${tier}-${group}`
   const cellId = `${tier}-${group}`;
@@ -76,6 +85,9 @@ export function TierCell<T extends TierItemData, K extends string = string>({
 
   const cellItems = items.filter((item) => getItemGroup(item) === group);
   const itemIds = cellItems.map((item) => item.id);
+
+  /** Armed and this cell is a legal destination → show the tap target. */
+  const isPlaceTarget = !!onPlaceHere && !!selectedItemId;
 
   const renderItems = () => (
     <SortableContext items={itemIds} strategy={rectSortingStrategy}>
@@ -89,6 +101,8 @@ export function TierCell<T extends TierItemData, K extends string = string>({
           overlayImage={getOverlayImage?.(item)}
           tooltip={getTooltip(item)}
           size={iconSize}
+          selected={selectedItemId === item.id}
+          onSelect={onSelectItem ? () => onSelectItem(item.id) : undefined}
         />
       ))}
     </SortableContext>
@@ -110,7 +124,12 @@ export function TierCell<T extends TierItemData, K extends string = string>({
           ref={setNodeRef}
           data-tier={tier}
           data-group={group}
-          className={CELL_STYLES.card.content}
+          onClick={isPlaceTarget ? onPlaceHere : undefined}
+          className={cn(
+            CELL_STYLES.card.content,
+            isPlaceTarget &&
+              "ring-2 ring-primary/60 ring-inset cursor-pointer bg-primary/5"
+          )}
         >
           {renderItems()}
           {cellItems.length === 0 && (
@@ -130,10 +149,12 @@ export function TierCell<T extends TierItemData, K extends string = string>({
       className={cn(
         CELL_STYLES.grid.container,
         getTierColor(tier, "bg"),
+        isPlaceTarget && "ring-2 ring-primary/60 ring-inset cursor-pointer",
         className
       )}
       data-tier={tier}
       data-group={group}
+      onClick={isPlaceTarget ? onPlaceHere : undefined}
     >
       <div className={CELL_STYLES.grid.content}>{renderItems()}</div>
     </div>

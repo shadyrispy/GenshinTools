@@ -32,6 +32,12 @@ interface TierLayoutProps<T extends TierItemData, K extends string> {
   getItemName: (item: T) => string;
   getTooltip: (item: T) => ReactNode;
   getOverlayImage?: (item: T) => string | undefined;
+  /** Id of the item armed in tap-to-place mode */
+  selectedItemId?: string | null;
+  /** Tap on an item — arms/disarms tap-to-place */
+  onSelectItem?: (id: string) => void;
+  /** Tap on a cell — places the armed item into that tier */
+  onPlaceInTier?: (tier: Tier) => void;
 }
 
 /**
@@ -55,6 +61,9 @@ export const TierLayout = forwardRef<
     getItemName,
     getTooltip,
     getOverlayImage,
+    selectedItemId,
+    onSelectItem,
+    onPlaceInTier,
   },
   ref
 ) {
@@ -177,6 +186,11 @@ export const TierLayout = forwardRef<
                 getItemName={getItemName}
                 getTooltip={getTooltip}
                 getOverlayImage={getOverlayImage}
+                selectedItemId={selectedItemId}
+                onSelectItem={onSelectItem}
+                onPlaceHere={
+                  onPlaceInTier ? () => onPlaceInTier(tier) : undefined
+                }
               />
             )),
           ];
@@ -297,6 +311,11 @@ export const TierLayout = forwardRef<
                       getItemName={getItemName}
                       getTooltip={getTooltip}
                       getOverlayImage={getOverlayImage}
+                      selectedItemId={selectedItemId}
+                      onSelectItem={onSelectItem}
+                      onPlaceHere={
+                        onPlaceInTier ? () => onPlaceInTier(tier) : undefined
+                      }
                     />,
                   ];
                 })}
@@ -327,6 +346,11 @@ export const TierLayout = forwardRef<
                     getTooltip={getTooltip}
                     getOverlayImage={getOverlayImage}
                     tourStepId={tourStepId}
+                    selectedItemId={selectedItemId}
+                    onSelectItem={onSelectItem}
+                    onPlaceHere={
+                      onPlaceInTier ? () => onPlaceInTier(tier) : undefined
+                    }
                   />
                 );
               })

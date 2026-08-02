@@ -56,6 +56,23 @@ import {
   CARD_TITLE_CLS,
 } from "./cardStyles";
 
+/**
+ * Equal-width column for the level / constellation / talent rows.
+ *
+ * `basis-0 + flex-1` makes every column the same width regardless of its text,
+ * and `min-w-0` is what actually lets them shrink — without it a flex item
+ * refuses to go below its min-content width, and the `whitespace-nowrap`
+ * SelectTrigger inside pushes the last column outside the card on narrow
+ * screens.
+ */
+const STAT_COL = "flex-1 basis-0 min-w-0";
+const TALENT_COL = STAT_COL;
+
+/** Trigger inside a STAT_COL — truncates instead of overflowing its column. */
+const STAT_TRIGGER =
+  "w-full min-w-0 bg-white/5 border-border/30 focus:ring-0 [&>span]:text-center [&>span]:w-full [&>span]:truncate [&>span]:tabular-nums font-bold h-6 px-0.5 text-xs lg:h-7 lg:px-1.5 lg:text-sm";
+const TALENT_TRIGGER = STAT_TRIGGER;
+
 interface TeamRosterCardProps {
   teamComp: TeamComp;
   setupConfig: TeamSetupConfig;
@@ -613,15 +630,15 @@ export function TeamRosterCard({
 
                 {/* Rows 3-4: Level/Constellation/Refinement + Talent overrides */}
                 <div className="flex flex-col bg-black/10 rounded-md border border-border/30 px-1 py-0.5 lg:px-2 lg:py-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <div className="w-full shrink pr-0.5">
+                  <div className="flex items-center">
+                    <div className={cn(STAT_COL, "pr-0.5")}>
                       <Select
                         value={String(charLevel)}
                         onValueChange={(v) =>
                           handleOptionChange(`${charId}.overrideLevel`, v)
                         }
                       >
-                        <SelectTrigger className="w-full bg-white/5 border-border/30 focus:ring-0 [&>span]:text-center [&>span]:w-full font-bold h-6 px-1 text-xs lg:h-7 lg:px-1.5 lg:text-sm">
+                        <SelectTrigger className={STAT_TRIGGER}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -634,7 +651,12 @@ export function TeamRosterCard({
                       </Select>
                     </div>
 
-                    <div className="w-full shrink px-0.5 border-l border-border/20">
+                    <div
+                      className={cn(
+                        STAT_COL,
+                        "px-0.5 border-l border-border/20"
+                      )}
+                    >
                       <Select
                         value={String(charConst)}
                         onValueChange={(v) =>
@@ -644,7 +666,7 @@ export function TeamRosterCard({
                           )
                         }
                       >
-                        <SelectTrigger className="w-full bg-white/5 border-border/30 focus:ring-0 [&>span]:text-center [&>span]:w-full font-bold h-6 px-1 text-xs lg:h-7 lg:px-1.5 lg:text-sm">
+                        <SelectTrigger className={STAT_TRIGGER}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -658,7 +680,12 @@ export function TeamRosterCard({
                     </div>
 
                     {weaponId && (
-                      <div className="w-full shrink pl-0.5 border-l border-border/20">
+                      <div
+                        className={cn(
+                          STAT_COL,
+                          "pl-0.5 border-l border-border/20"
+                        )}
+                      >
                         <Select
                           value={String(weaponRefine)}
                           onValueChange={(v) =>
@@ -668,7 +695,7 @@ export function TeamRosterCard({
                             )
                           }
                         >
-                          <SelectTrigger className="w-full bg-white/5 border-border/30 focus:ring-0 [&>span]:text-center [&>span]:w-full font-bold h-6 px-1 text-xs lg:h-7 lg:px-1.5 lg:text-sm">
+                          <SelectTrigger className={STAT_TRIGGER}>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -683,68 +710,79 @@ export function TeamRosterCard({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-1 border-t border-border/20 pt-0.5 md:pt-1">
+                  {/* Talent levels. Columns are equal-width (basis-0 + min-w-0)
+                      so a long label can never push the third column out of the
+                      card; narrow screens fall back to A/E/Q letters. */}
+                  <div className="flex items-center border-t border-border/20 pt-0.5 md:pt-1">
                     {(
                       [
                         [
                           { zh: "普攻", en: "Attack" },
+                          "A",
                           talentAuto,
                           autoHasBonus,
                           `${charId}.overrideTalentAuto`,
                         ],
                         [
                           { zh: "战技", en: "Skill" },
+                          "E",
                           talentSkill,
                           skillHasBonus,
                           `${charId}.overrideTalentSkill`,
                         ],
                         [
                           { zh: "爆发", en: "Burst" },
+                          "Q",
                           talentBurst,
                           burstHasBonus,
                           `${charId}.overrideTalentBurst`,
                         ],
                       ] as [
                         { zh: string; en: string },
+                        string,
                         number,
                         boolean,
                         string,
                       ][]
-                    ).map(([label, value, hasBonus, optKey], idx) => (
-                      <div
-                        key={optKey}
-                        className={cn(
-                          "w-full shrink",
-                          idx === 0
-                            ? "pr-0.5"
-                            : idx === 1
-                              ? "px-0.5 border-l border-border/20"
-                              : "pl-0.5 border-l border-border/20"
-                        )}
-                      >
-                        <Select
-                          value={String(value)}
-                          onValueChange={(v) => handleOptionChange(optKey, v)}
+                    ).map(([label, letter, value, hasBonus, optKey], idx) => {
+                      const displayLevel = value + (hasBonus ? 3 : 0);
+                      return (
+                        <div
+                          key={optKey}
+                          className={cn(
+                            TALENT_COL,
+                            idx === 0
+                              ? "pr-0.5"
+                              : idx === 1
+                                ? "px-0.5 border-l border-border/20"
+                                : "pl-0.5 border-l border-border/20"
+                          )}
                         >
-                          <SelectTrigger className="w-full bg-white/5 border-border/30 focus:ring-0 [&>span]:text-center [&>span]:w-full font-bold h-6 px-1 text-xs lg:h-7 lg:px-1.5 lg:text-sm">
-                            <SelectValue>
-                              {t.resolveLabel(label)}:{" "}
-                              {value + (hasBonus ? 3 : 0)}
-                            </SelectValue>
-                          </SelectTrigger>
-                          <SelectContent>
-                            {Array.from({ length: 10 }, (_, k) => k + 1).map(
-                              (lv) => (
-                                <SelectItem key={lv} value={String(lv)}>
-                                  {t.resolveLabel(label)}: {lv}
-                                  {hasBonus ? "+3" : ""}
-                                </SelectItem>
-                              )
-                            )}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    ))}
+                          <Select
+                            value={String(value)}
+                            onValueChange={(v) => handleOptionChange(optKey, v)}
+                          >
+                            <SelectTrigger className={TALENT_TRIGGER}>
+                              <SelectValue>
+                                {isNarrow
+                                  ? `${letter}${displayLevel}`
+                                  : `${t.resolveLabel(label)}: ${displayLevel}`}
+                              </SelectValue>
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({ length: 10 }, (_, k) => k + 1).map(
+                                (lv) => (
+                                  <SelectItem key={lv} value={String(lv)}>
+                                    {t.resolveLabel(label)}: {lv}
+                                    {hasBonus ? "+3" : ""}
+                                  </SelectItem>
+                                )
+                              )}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 

@@ -22,6 +22,10 @@ interface TierItemProps<T extends TierItemData> {
   tooltip?: React.ReactNode;
   /** Icon size variant */
   size?: "sm" | "md" | "lg" | "xl";
+  /** Highlighted as the pending pick in tap-to-place mode */
+  selected?: boolean;
+  /** Tap handler for tap-to-place mode (touch devices) */
+  onSelect?: () => void;
 }
 
 function TierItemComponent<T extends TierItemData>({
@@ -33,6 +37,8 @@ function TierItemComponent<T extends TierItemData>({
   overlayImage,
   tooltip,
   size = "lg",
+  selected,
+  onSelect,
 }: TierItemProps<T>) {
   const {
     attributes,
@@ -102,9 +108,17 @@ function TierItemComponent<T extends TierItemData>({
       className={cn(
         "cursor-grab active:cursor-grabbing",
         "hover:scale-105",
+        // Required for @dnd-kit's TouchSensor. Without it the browser treats
+        // the touchmove as a scroll, fires pointercancel, and the drag never
+        // starts — which is why pool cards could not be dragged on a phone.
+        "touch-none select-none [-webkit-touch-callout:none]",
+        selected &&
+          "ring-2 ring-primary ring-offset-2 ring-offset-background rounded-md",
         disabled && "opacity-50 cursor-not-allowed"
       )}
       data-item-id={item.id}
+      data-selected={selected || undefined}
+      onClick={onSelect}
     >
       {renderItemContent()}
     </div>

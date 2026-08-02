@@ -97,12 +97,26 @@ export function TierTable<T extends TierItemData, K extends string>({
   const [localAssignments, setLocalAssignments] =
     useState<typeof tierAssignments>(tierAssignments);
 
+  /**
+   * Tap-to-place fallback for touch devices. On a phone the pool sits at the
+   * bottom of a long scroll container, so the drop target is usually off
+   * screen — dragging to it is impractical. Tapping a card arms it, tapping a
+   * tier cell places it. Drag-and-drop is unaffected.
+   */
+  const isTouch = useMediaQuery("(pointer: coarse)");
+  const [pickedId, setPickedId] = useState<string | null>(null);
+
   // Sync local state with props when not dragging
   useEffect(() => {
     if (!activeItem) {
       setLocalAssignments(tierAssignments);
     }
   }, [tierAssignments, activeItem]);
+
+  // Clear a stale pick when the item leaves the list (filter/tab change).
+  useEffect(() => {
+    if (pickedId && !itemsById[pickedId]) setPickedId(null);
+  }, [pickedId, itemsById]);
 
   // Debounce ref for drag over updates
   const dragOverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -427,6 +441,25 @@ export function TierTable<T extends TierItemData, K extends string>({
   const onTierAssignment = handleTierAssignmentInternal;
   const onRemoveFromTiers = handleRemoveFromTiersInternal;
 
+  /** Tap a card: arm it, or disarm if it was already armed. */
+  const handleSelectItem = (id: string) => {
+    if (!isTouch) return;
+    setPickedId((prev) => (prev === id ? null : id));
+  };
+
+  /** Tap a tier cell: place the armed card there (append to the end). */
+  const handlePlaceInTier = (tier: Tier) => {
+    if (!pickedId) return;
+    const item = itemsById[pickedId];
+    setPickedId(null);
+    if (!item) return;
+    if (tier === "Pool") {
+      onRemoveFromTiers(pickedId);
+      return;
+    }
+    onTierAssignment(pickedId, null, tier, "right");
+  };
+
   const handleDragEnd = (event: DragEndEvent) => {
     // Clear any pending update
     if (dragOverTimeoutRef.current) {
@@ -498,7 +531,7 @@ export function TierTable<T extends TierItemData, K extends string>({
       onDragEnd={handleDragEnd}
     >
       <div className="flex flex-col h-full">
-        <div className="flex-1 h-full overflow-hidden">
+        <div className="relative flex-1 h-full overflow-hidden">
           {layoutMode === "desktop" ? (
             // Desktop View - needs wrapper for padding and scroll
             <div className="h-full p-4 overflow-y-auto">
@@ -516,6 +549,9 @@ export function TierTable<T extends TierItemData, K extends string>({
                 getItemName={getItemName}
                 getTooltip={getTooltip}
                 getOverlayImage={getOverlayImage}
+                selectedItemId={pickedId}
+                onSelectItem={isTouch ? handleSelectItem : undefined}
+                onPlaceInTier={isTouch ? handlePlaceInTier : undefined}
               />
             </div>
           ) : (
@@ -534,7 +570,37 @@ export function TierTable<T extends TierItemData, K extends string>({
                 getItemName={getItemName}
                 getTooltip={getTooltip}
                 getOverlayImage={getOverlayImage}
+                selectedItemId={pickedId}
+                onSelectItem={isTouch ? handleSelectItem : undefined}
+                onPlaceInTier={isTouch ? handlePlaceInTier : undefined}
               />
+            </div>
+          )}
+
+          {/* Tap-to-place hint bar */}
+          {isTouch && pickedId && itemsById[pickedId] && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 flex justify-center p-3">
+              <div className="pointer-events-auto flex items-center gap-3 rounded-full border border-primary/40 bg-background/95 px-4 py-2 shadow-lg backdrop-blur">
+                <ItemIcon
+                  imagePath={itemsById[pickedId].imagePath}
+                  rarity={itemsById[pickedId].rarity}
+                  size="xs"
+                  weaponTypeBadge={getOverlayImage?.(itemsById[pickedId])}
+                />
+                <span className="text-xs text-muted-foreground">
+                  {t.format(
+                    "messages.tapToPlaceHint",
+                    getItemName(itemsById[pickedId])
+                  )}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPickedId(null)}
+                  className="min-h-11 px-2 text-xs font-medium text-primary"
+                >
+                  {t.ui("common.cancel")}
+                </button>
+              </div>
             </div>
           )}
         </div>

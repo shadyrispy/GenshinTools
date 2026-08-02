@@ -42,6 +42,7 @@ interface WeightedStatItemProps {
   onUpdate: (newItem: WeightedItem | null) => void; // null to remove
   availableOptions: string[];
   weightPresets?: number[];
+  compact?: boolean;
 }
 
 function WeightedStatItem({
@@ -49,6 +50,7 @@ function WeightedStatItem({
   onUpdate,
   availableOptions,
   weightPresets,
+  compact,
 }: WeightedStatItemProps) {
   const { t } = useLanguage();
 
@@ -64,16 +66,22 @@ function WeightedStatItem({
     onUpdate({ ...item, weight: newWeight });
   };
 
+  // Use the ultra-short label (<=2 glyphs) on compact/mobile layouts so the
+  // value never forces its grid column wider than the others.
+  const statLabel = compact ? t.statMin(item.stat) : t.statShort(item.stat);
+
   return (
     <WeightedSelect value={item.stat} onValueChange={handleStatChange}>
       <WeightedSelectTrigger
-        className="min-w-[3.5rem]"
+        className={compact ? "w-full min-w-0" : "min-w-[3.5rem]"}
         weight={item.weight}
         onWeightChange={handleWeightChange}
         weightLabel={t.ui("scoreExplanation.weight.title")}
         weightPresets={weightPresets}
       >
-        <WeightedSelectValue>{t.statShort(item.stat)}</WeightedSelectValue>
+        <WeightedSelectValue className="truncate">
+          {statLabel}
+        </WeightedSelectValue>
       </WeightedSelectTrigger>
       <WeightedSelectContent>
         <WeightedSelectItem
@@ -160,7 +168,12 @@ function WeightedStatSelectComponent({
     values.length < maxLength && getAvailableOptions().length > 0;
 
   return (
-    <div className={cn(label && (compact ? "space-y-0.5" : "space-y-1"))}>
+    <div
+      className={cn(
+        "min-w-0",
+        label && (compact ? "space-y-0.5" : "space-y-1")
+      )}
+    >
       {label && (
         <div className="flex items-center gap-1">
           <Label
@@ -191,6 +204,7 @@ function WeightedStatSelectComponent({
             onUpdate={(newItem) => handleUpdateItem(index, newItem)}
             availableOptions={getAvailableOptions(item.stat)}
             weightPresets={weightPresets}
+            compact={compact}
           />
         ))}
 

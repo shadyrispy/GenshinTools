@@ -6,6 +6,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
+import { ScrollLayout } from "@/components/layout/ScrollLayout";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   getExpectedE0,
@@ -116,7 +117,11 @@ export function RedesignedErView() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-6 space-y-6">
+    // ScrollLayout supplies the page-level scroll container. Without it this
+    // view is the only team-comp tab with no scrollable ancestor: PageLayout
+    // is `h-dvh overflow-hidden`, so the whole page was frozen and the
+    // 400px textarea was the only thing that could scroll on mobile.
+    <ScrollLayout bodyClassName="px-4 py-6 space-y-6">
       {/* Introduction Card */}
       <div className="relative overflow-hidden rounded-xl border border-border bg-card p-6 shadow-sm">
         <div className="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
@@ -155,7 +160,10 @@ export function RedesignedErView() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder={t.ui("redesignedEr.metadataPlaceholder")}
-              className="w-full h-[400px] text-xs font-mono p-3 bg-muted/40 border border-border rounded-lg focus:outline-none focus:ring-1 focus:ring-primary/40 resize-y"
+              // Shorter on phones so the Run button stays reachable, and
+              // `overscroll-contain` stops an over-scroll inside the textarea
+              // from being swallowed instead of scrolling the page.
+              className="w-full h-48 md:h-[400px] text-xs font-mono p-3 bg-muted/40 border border-border rounded-lg focus:outline-none focus:ring-1 focus:ring-primary/40 resize-y overscroll-contain"
             />
 
             {errorMsg && (
@@ -562,6 +570,6 @@ export function RedesignedErView() {
           )}
         </div>
       </div>
-    </div>
+    </ScrollLayout>
   );
 }

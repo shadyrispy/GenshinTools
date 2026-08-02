@@ -216,7 +216,7 @@ export function ArtifactConfigCard({
 
           {/* 4pc group */}
           {(fourPcPerfect.length > 0 || fourPcImperfect.length > 0) && (
-            <div className="flex items-center gap-1 md:gap-1.5">
+            <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
               {fourPcPerfect.map(renderCharacter)}
               {fourPcPerfect.length > 0 && fourPcImperfect.length > 0 && (
                 <div className="w-px bg-border h-5 mx-0.5" />
@@ -230,7 +230,7 @@ export function ArtifactConfigCard({
 
           {/* 2pc group */}
           {(twoPcPerfect.length > 0 || twoPcImperfect.length > 0) && (
-            <div className="flex items-center gap-1 md:gap-1.5">
+            <div className="flex flex-wrap items-center gap-1 md:gap-1.5 min-w-0">
               {twoPcPerfect.map(renderCharacter)}
               {twoPcPerfect.length > 0 && twoPcImperfect.length > 0 && (
                 <div className="w-px bg-border h-5 mx-0.5" />

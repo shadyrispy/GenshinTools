@@ -142,11 +142,31 @@ export const i18nAppData = {
     DirectSuffix: { en: " D.", zh: "直伤" },
     Hits: { en: "Hits", zh: "伤害段数" },
   },
+  // Compact labels for narrow/mobile layouts and weighted grids.
+  // Kept to <=2 CJK glyphs (or short latin abbreviation) so the values never
+  // blow out equal-width columns. Any key missing here falls back to
+  // `statsShort` via getStatMinName().
   statsMin: {
+    atk: { en: "ATK", zh: "攻击" },
+    def: { en: "DEF", zh: "防御" },
+    hp: { en: "HP", zh: "生命" },
+    "atk%": { en: "ATK%", zh: "攻%" },
+    "def%": { en: "DEF%", zh: "防%" },
+    "hp%": { en: "HP%", zh: "生%" },
     em: { en: "EM", zh: "精通" },
     er: { en: "ER", zh: "充能" },
     cr: { en: "CR", zh: "暴击" },
     cd: { en: "CD", zh: "暴伤" },
+    "heal%": { en: "Heal", zh: "治疗" },
+    "elemental%": { en: "Elem%", zh: "元素" },
+    "pyro%": { en: "Pyro", zh: "火伤" },
+    "hydro%": { en: "Hydro", zh: "水伤" },
+    "anemo%": { en: "Anemo", zh: "风伤" },
+    "electro%": { en: "Electro", zh: "雷伤" },
+    "dendro%": { en: "Dendro", zh: "草伤" },
+    "cryo%": { en: "Cryo", zh: "冰伤" },
+    "geo%": { en: "Geo", zh: "岩伤" },
+    "phys%": { en: "Phys", zh: "物伤" },
   },
   reactions: {
     none: { en: "Direct", zh: "直伤" },

@@ -2171,6 +2171,10 @@ export const i18nUiData = {
 
   messages: {
     itemMoved: { en: "{0} moved to {1}", zh: "{0} 移动到了 {1}" },
+    tapToPlaceHint: {
+      en: "{0} selected — tap a tier to place",
+      zh: "已选中 {0}，点击层级放入",
+    },
     itemRemoved: {
       en: "{0} removed from tier list",
       zh: "{0} 从榜单移除",

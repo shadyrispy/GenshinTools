@@ -446,14 +446,18 @@ export function AppBar({
         onClick={toggleLanguage}
       >
         <Languages className="w-4 h-4" />
-        <span>{language === "en" ? "中文" : "EN"}</span>
+        <span className="hidden sm:inline">
+          {language === "en" ? "中文" : "EN"}
+        </span>
       </Button>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="h-9 gap-2 px-3">
             <Palette className="w-4 h-4" />
-            <span>{t.ui("theme.switcherButton")}</span>
+            <span className="hidden sm:inline">
+              {t.ui("theme.switcherButton")}
+            </span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -471,7 +475,9 @@ export function AppBar({
           disabled={isAccountLoading}
         >
           <LogIn className="w-4 h-4" />
-          <span>{t.ui("accountSystem.signIn")}</span>
+          <span className="hidden sm:inline">
+            {t.ui("accountSystem.signIn")}
+          </span>
         </Button>
       )}
     </>

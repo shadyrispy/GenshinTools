@@ -610,7 +610,7 @@ export function TeamGrid({
               <div className="flex-1" />
 
               {/* Right: New team buttons */}
-              <div className="flex items-center gap-1 2xl:gap-2">
+              <div className="flex flex-wrap items-center gap-1 2xl:gap-2">
                 <Button
                   variant="outline"
                   size="sm"
