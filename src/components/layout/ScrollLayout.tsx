@@ -43,7 +43,11 @@ export function ScrollLayout({
         </div>
       )}
       {/* Scrollable body */}
-      <div ref={bodyRef} className="flex-1 min-h-0 overflow-y-auto">
+      <div
+        ref={bodyRef}
+        data-page-scroll=""
+        className="flex-1 min-h-0 overflow-y-auto"
+      >
         <div className={cn("container min-h-full pb-4", bodyClassName)}>
           {children}
         </div>

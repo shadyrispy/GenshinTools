@@ -153,10 +153,11 @@ export function AppBar({
   // Hide-on-scroll behavior for mobile.
   //
   // The app shell scrolls inside nested containers (ScrollLayout /
-  // SidebarLayout / WideLayout all render `overflow-y-auto` panes), so
-  // `window.scrollY` stays 0 on most routes. Scroll events do not bubble, but
-  // they *do* capture — so we listen on `document` in the capture phase and
-  // read the scrollTop of whichever element actually scrolled.
+  // SidebarLayout / WideLayout / SidebarDetailLayout all render
+  // `overflow-y-auto` panes), so `window.scrollY` stays 0 on most routes.
+  // Scroll events do not bubble, but they *do* capture — so we listen on
+  // `document` in the capture phase and read the scrollTop of the pane that
+  // actually scrolled.
   useEffect(() => {
     const SCROLL_THRESHOLD = 10; // Minimum scroll distance to trigger hide/show
     const HIDE_AFTER = 56; // 56px = h-14, height of the bar itself
@@ -165,22 +166,20 @@ export function AppBar({
     // between panes produces a bogus delta and the bar flickers.
     const lastOffsets = new WeakMap<EventTarget, number>();
 
-    // Dialogs, drawers, dropdowns and selects all render their own scrollable
-    // bodies. Capture-phase listening sees those too, and scrolling a dropdown
-    // must not hide the bar underneath it.
-    const OVERLAY_SELECTOR = [
-      '[role="dialog"]',
-      '[role="alertdialog"]',
-      "[data-radix-popper-content-wrapper]",
-      "[data-vaul-drawer]",
-    ].join(",");
-
+    // Only the page-level panes may drive the bar. Layouts opt in with
+    // `data-page-scroll`; everything else that scrolls — dialog bodies, dropdown
+    // lists, sidebars, inner tables — is ignored, so scrolling a menu can never
+    // hide the bar underneath it.
     const handleScroll = (event: Event) => {
       const target = event.target;
-      if (target instanceof Element && target.closest(OVERLAY_SELECTOR)) return;
-      const currentScrollY =
-        target instanceof HTMLElement ? target.scrollTop : window.scrollY;
-      const key: EventTarget = target ?? window;
+      const isPagePane =
+        target instanceof HTMLElement &&
+        target.hasAttribute("data-page-scroll");
+      const isDocument = target === document || target === window;
+      if (!isPagePane && !isDocument) return;
+
+      const currentScrollY = isPagePane ? target.scrollTop : window.scrollY;
+      const key: EventTarget = isPagePane ? target : window;
       const scrollDelta = currentScrollY - (lastOffsets.get(key) ?? 0);
 
       // Only trigger if scroll exceeds threshold

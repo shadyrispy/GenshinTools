@@ -91,13 +91,21 @@ export function SidebarDetailLayout({
               {backLabel}
             </Button>
           </div>
-          <div className="flex-1 min-h-0 overflow-y-auto pb-4">{children}</div>
+          <div
+            data-page-scroll=""
+            className="flex-1 min-h-0 overflow-y-auto pb-4"
+          >
+            {children}
+          </div>
         </div>
       );
     }
 
     return (
-      <div className="flex flex-col h-full overflow-y-auto container mx-auto px-2">
+      <div
+        data-page-scroll=""
+        className="flex flex-col h-full overflow-y-auto container mx-auto px-2"
+      >
         {banner}
         {header && <div className="shrink-0 pb-2 2xl:pb-4">{header}</div>}
         {mobileGrid ?? sidebar}
@@ -126,7 +134,11 @@ export function SidebarDetailLayout({
         >
           {sidebar}
         </aside>
-        <main ref={mainRef} className="flex-1 min-w-0 overflow-y-auto">
+        <main
+          ref={mainRef}
+          data-page-scroll=""
+          className="flex-1 min-w-0 overflow-y-auto"
+        >
           {children}
         </main>
       </div>

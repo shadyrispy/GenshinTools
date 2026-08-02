@@ -28,8 +28,13 @@ const benefits = [
 export default function BuildsPreview({ t }: PreviewProps) {
   return (
     <>
-      {/* Real BuildCard — pointer-events-none to disable all interactions */}
-      <div className="pointer-events-none select-none mb-3 mx-auto w-[80%] rounded-lg border-2 border-amber-500/50 p-1">
+      {/*
+        Real BuildCard — pointer-events-none to disable all interactions.
+        Hidden below the dialog's Drawer breakpoint: the card is a dense
+        desktop layout and at 390px it renders as unreadable clutter. The hint
+        text and the benefit rows below carry the same message in one column.
+      */}
+      <div className="hidden md:block pointer-events-none select-none mb-3 mx-auto w-[80%] rounded-lg border-2 border-amber-500/50 p-1">
         <BuildCard
           build={PREVIEW_BUILD}
           buildId="preview-zibai"

@@ -23,7 +23,7 @@ export default function Home() {
 
   return (
     <PageLayout standaloneUtilityActions>
-      <div className="h-full w-full overflow-y-auto">
+      <div data-page-scroll="" className="h-full w-full overflow-y-auto">
         <div className="container mx-auto px-8 pb-4 min-h-full flex flex-col gap-6 overflow-x-hidden">
           {/* Hero Section */}
           <div className="text-center space-y-1 pb-0">

@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { useLanguage } from "@/contexts/LanguageContext";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 import { useAutoRotate } from "./useAutoRotate";
 
@@ -35,6 +36,12 @@ const INTERVAL_MS = 3000;
  * - Progress bar under the active tab
  * - Grid overlay so height = tallest tab (no shifting)
  * - Left 50% content + right 50% rose-gold description
+ *
+ * Below the dialog's Drawer breakpoint (768px) the whole thing degrades to a
+ * single-column icon + label + description list: the replica panels are dense
+ * desktop UI that reads as noise at 390px, and auto-rotation on top of a
+ * Drawer that is already scrolling is actively hostile. The information (which
+ * tab does what) survives; only the simulation is dropped.
  */
 export function AnimatedTabPreview({
   tabs,
@@ -49,6 +56,31 @@ export function AnimatedTabPreview({
     tabs.length,
     INTERVAL_MS
   );
+  const isCompact = useMediaQuery("(max-width: 767px)");
+
+  if (isCompact) {
+    return (
+      <ul className="flex flex-col gap-2">
+        {tabs.map((tab, i) => (
+          <li
+            key={tab.labelKey}
+            className="flex items-start gap-2.5 rounded-lg border border-border bg-card p-2.5"
+          >
+            <tab.icon
+              className="size-4 shrink-0 text-primary mt-0.5"
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">{t.ui(tab.labelKey)}</p>
+              <p className="text-sm text-rose-300 leading-snug">
+                {t.ui(panels[i].descKey)}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    );
+  }
 
   return (
     <div

@@ -105,7 +105,11 @@ export function SidebarLayout({
           {children}
         </main>
       ) : (
-        <main ref={internalMainRef} className="flex-1 min-w-0 overflow-y-auto">
+        <main
+          ref={internalMainRef}
+          data-page-scroll=""
+          className="flex-1 min-w-0 overflow-y-auto"
+        >
           {children}
         </main>
       )}
