@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
 
+import { composeRefs } from "@/lib/composeRefs"
 import { cn } from "@/lib/utils"
 import { useIsTouch } from "@/hooks/useMediaQuery"
 
@@ -92,14 +93,8 @@ function TouchHoverCard({
       ) {
         return child
       }
-      const existingRef = trigger.props.ref
       return React.cloneElement(trigger, {
-        ref: (node: HTMLElement | null) => {
-          triggerRef.current = node
-          if (typeof existingRef === "function") existingRef(node)
-          else if (existingRef)
-            (existingRef as React.RefObject<HTMLElement | null>).current = node
-        },
+        ref: composeRefs(triggerRef, trigger.props.ref),
         onClick: () => setOpen((v) => !v),
       })
     }

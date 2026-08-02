@@ -30,7 +30,10 @@ export function ArchiveToolbar({
 
       {/* Filter chips — rendered by parent */}
       {children && (
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
+        <div
+          data-testid="archive-filter-chips"
+          className="flex flex-wrap items-center justify-center gap-1.5"
+        >
           {children}
         </div>
       )}

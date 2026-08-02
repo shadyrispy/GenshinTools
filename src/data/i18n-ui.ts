@@ -2053,6 +2053,8 @@ export const i18nUiData = {
     clearConfirmAction: { en: "Yes, clear everything", zh: "确认清除" },
   },
   navigation: {
+    /** Accessible name for the mobile bottom navigation bar. */
+    sections: { en: "Sections", zh: "功能分区" },
     configure: { en: "Character Builds", zh: "角色配装" },
     computeFilters: {
       en: "Artifact Filters",

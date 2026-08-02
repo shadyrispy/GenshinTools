@@ -1,8 +1,10 @@
 import { ArrowLeft } from "lucide-react";
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useGlobalScroll } from "@/hooks/useGlobalScroll";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useSwipeBack } from "@/hooks/useSwipeBack";
+import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 interface SidebarDetailLayoutProps {
@@ -53,15 +55,30 @@ export function SidebarDetailLayout({
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const containerRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
+  const mobileDetailRef = useRef<HTMLDivElement>(null);
 
   // Forward wheel events from gap/padding areas to main content (desktop only)
   useGlobalScroll(containerRef, mainRef);
+
+  // Swipe right to leave the detail view. In the installed PWA there is no
+  // browser back button, so the in-page control is otherwise the only exit.
+  const handleSwipeBack = useCallback(() => {
+    haptic("commit");
+    onBack();
+  }, [onBack]);
+  useSwipeBack(mobileDetailRef, {
+    enabled: !isDesktop && hasSelection,
+    onSwipeBack: handleSwipeBack,
+  });
 
   // ── Mobile ──
   if (!isDesktop) {
     if (hasSelection) {
       return (
-        <div className="flex flex-col h-full overflow-hidden container mx-auto px-2">
+        <div
+          ref={mobileDetailRef}
+          className="flex flex-col h-full overflow-hidden container mx-auto px-2"
+        >
           {banner}
           <div className="shrink-0 py-2">
             <Button

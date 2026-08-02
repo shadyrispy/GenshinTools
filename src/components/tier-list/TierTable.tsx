@@ -20,6 +20,7 @@ import type { Tier } from "@/data/enums";
 import { tiers } from "@/data/enums";
 import type { TierAssignment } from "@/data/types";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { haptic } from "@/lib/haptics";
 import { type LayoutMode, TierLayout } from "./TierLayout";
 import type { TierGroupConfig, TierItemData } from "./tierTableTypes";
 
@@ -191,6 +192,9 @@ export function TierTable<T extends TierItemData, K extends string>({
     const { active } = event;
     const item = itemsById[active.id as string];
     if (item) {
+      // Touch drags start on a 250ms hold with no visual lead-in; the pulse is
+      // what tells the user the item is now attached to their finger.
+      haptic("select");
       setActiveItem(item);
     }
   };
@@ -469,6 +473,7 @@ export function TierTable<T extends TierItemData, K extends string>({
     setActiveItem(null);
 
     if (!over) return; // No drop target
+    haptic("commit");
 
     const activeId = active.id as string;
     const overId = over.id as string;

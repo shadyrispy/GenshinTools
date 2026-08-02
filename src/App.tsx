@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { GreetingGate } from "@/components/home/GreetingGate";
+import { BottomNav } from "@/components/layout/BottomNav";
 import { useTourLabels, useTours } from "@/components/layout/tourConfig";
 import { PageErrorBoundary } from "@/components/shared/ErrorBoundary";
 import { Toaster } from "@/components/ui/sonner";
@@ -115,6 +116,8 @@ function App() {
               </Routes>
             </Suspense>
           </main>
+          {/* Hidden on the OAuth round-trip, which is a transient non-page. */}
+          {location.pathname !== "/callback" && <BottomNav />}
           <Toaster />
           <GreetingGate />
         </div>

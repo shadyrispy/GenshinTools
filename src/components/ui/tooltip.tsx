@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 
+import { composeRefs } from "@/lib/composeRefs"
 import { cn } from "@/lib/utils"
 import { useIsTouch } from "@/hooks/useMediaQuery"
 
@@ -88,14 +89,8 @@ function TouchTooltip({
       ) {
         return child
       }
-      const existingRef = trigger.props.ref
       return React.cloneElement(trigger, {
-        ref: (node: HTMLElement | null) => {
-          triggerRef.current = node
-          if (typeof existingRef === "function") existingRef(node)
-          else if (existingRef)
-            (existingRef as React.RefObject<HTMLElement | null>).current = node
-        },
+        ref: composeRefs(triggerRef, trigger.props.ref),
         onClick: () => setOpen((v) => !v),
       })
     }

@@ -34,6 +34,10 @@ interface NavTab {
 interface NavItem {
   label: string;
   href: string;
+  /** Section icon. Used by the mobile bottom navigation bar. */
+  icon: LucideIcon;
+  /** Short label for the bottom bar, where a full section name won't fit. */
+  shortLabel?: string;
   children?: NavTab[];
 }
 
@@ -55,6 +59,7 @@ export const getNavigationConfig = (
   {
     label: t.ui("app.navAccountData"),
     href: "/account-data",
+    icon: Users,
     children: [
       {
         label: t.ui("accountData.characters"),
@@ -101,6 +106,7 @@ export const getNavigationConfig = (
   {
     label: t.ui("app.navTeamComp"),
     href: "/team-comp",
+    icon: Swords,
     children: [
       {
         label: t.ui("teamComp.tabDamage"),
@@ -137,6 +143,7 @@ export const getNavigationConfig = (
   {
     label: t.ui("app.navArtifactFilter"),
     href: "/artifact-filter",
+    icon: Gem,
     children: [
       {
         label: t.ui("navigation.configure"),
@@ -163,6 +170,7 @@ export const getNavigationConfig = (
   {
     label: t.ui("app.navTierList"),
     href: "/tier-list",
+    icon: Crown,
     children: [
       {
         label: t.ui("app.tierListTitle"),
@@ -188,6 +196,7 @@ export const getNavigationConfig = (
   {
     label: t.ui("app.navArchive"),
     href: "/archive",
+    icon: Book,
     children: [
       {
         label: t.ui("archive.characters"),

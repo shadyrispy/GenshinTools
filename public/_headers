@@ -8,6 +8,17 @@
   CDN-Cache-Control: no-store
   X-Content-Type-Options: nosniff
 
+# === SERVICE WORKER ===
+# Must never be served stale: a cached sw.js keeps a bad worker alive across
+# reloads, and the worker is the one thing that can wedge the whole origin.
+# Inherited from /* today, but stated explicitly so a future rule can't
+# accidentally widen the cache over it.
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+  CDN-Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+  Service-Worker-Allowed: /
+
 # === HASHED BUILD ASSETS (Vite output) ===
 # Filename contains content hash — safe to cache forever.
 /assets/*

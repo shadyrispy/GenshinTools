@@ -9,12 +9,19 @@ import { TooltipProvider } from "./components/ui/tooltip";
 import { AppSessionProvider } from "./contexts/AppSessionContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { registerServiceWorker } from "./lib/serviceWorker";
 
 // Side-effect module: registers cross-store subscriptions at startup.
 import "./stores/storeEffects.ts";
 
 if (import.meta.env.VITE_E2E_FAKE_LOGTO === "1") {
   void import("./testing/e2e/browserHarness");
+}
+
+// Offline support. Production only — see registerServiceWorker(). Skipped
+// under E2E so tests never race a worker install or read a cached shell.
+if (import.meta.env.PROD && import.meta.env.VITE_E2E_FAKE_LOGTO !== "1") {
+  registerServiceWorker();
 }
 
 // Clean up cache-busting query param after error recovery reload

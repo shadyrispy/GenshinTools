@@ -48,6 +48,7 @@ import { useActiveAccountData } from "@/hooks/useActiveAccount";
 import { useAutoDisableOwnedFilter } from "@/hooks/useAutoDisableOwnedFilter";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useHasAccountData, useIsOwned } from "@/hooks/useOwnership";
+import { haptic } from "@/lib/haptics";
 import { fuzzyMatch } from "@/lib/search";
 import { teamCompToArrays } from "@/lib/team-comp/teamDeltas";
 import type { TeamComp, TeamSetupConfig } from "@/lib/team-comp/types";
@@ -474,6 +475,7 @@ export function TeamGrid({
       } else if (newOrder.length > 1) {
         moveTeamRelative(String(active.id), newOrder[1].id, "before");
       }
+      haptic("commit");
     },
     [filteredTeams, moveTeamRelative]
   );

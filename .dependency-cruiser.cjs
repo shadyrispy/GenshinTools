@@ -187,14 +187,19 @@ module.exports = {
         "src/components/ui/ are primitive components (shadcn and small " +
         "extensions). They must be self-contained: no other components, no " +
         "stores, no contexts, no domain logic. Allowed src/ imports: the cn() " +
-        "helper from src/lib/utils, and the useMediaQuery hook (needed by " +
-        "responsive-dialog to pick Dialog vs Drawer).",
+        "helper from src/lib/utils, the useMediaQuery hook (needed by " +
+        "responsive-dialog to pick Dialog vs Drawer), and composeRefs (needed " +
+        "by the touch-aware tooltip/hover-card, which clone their trigger to " +
+        "attach a ref and must not drop the caller's own ref). All three are " +
+        "dependency-free leaf helpers, so none of them reintroduce a path back " +
+        "into app code.",
       from: { path: "^src/components/ui/" },
       to: {
         path: "^src/",
         pathNot: [
           "^src/components/ui/",
           "^src/lib/utils\\.(ts|tsx)$",
+          "^src/lib/composeRefs\\.(ts|tsx)$",
           "^src/hooks/useMediaQuery\\.(ts|tsx)$",
         ],
       },
