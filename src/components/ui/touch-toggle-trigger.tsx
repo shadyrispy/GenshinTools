@@ -1,5 +1,6 @@
 import * as React from "react";
 import { composeRefs } from "@/lib/composeRefs";
+import { useIsTouch } from "@/hooks/useMediaQuery";
 
 interface TouchToggleTriggerOptions {
   /**
@@ -22,7 +23,7 @@ interface TouchToggleTriggerOptions {
 }
 
 /**
- * The tap-to-toggle trigger that both TouchTooltip and TouchHoverCard implement
+ * The tap-to-toggle trigger behind the touch-aware popover wrappers (Tooltip / HoverCard)
  * verbatim: no hover exists on touch, so a trigger without its own click
  * handler gets one that toggles the popover; a trigger that already owns a
  * click handler (or wraps an asChild child that does) is left untouched so the
@@ -99,4 +100,40 @@ export function useTouchToggleTrigger({
     });
 
   return { open, setOpen, triggerRef, cloneTrigger };
+}
+
+/**
+ * Builds a touch-aware popover wrapper: no hover on touch, so the trigger gets
+ * a tap-to-toggle handler; on hover-capable pointers the root renders untouched.
+ * Both Tooltip and HoverCard are created from this factory — the isTouch
+ * branch, the tap-to-toggle state, and the root wrapper used to be duplicated
+ * verbatim in each primitive (A6).
+ *
+ * Hooks are called unconditionally (the isTouch branch only picks which JSX to
+ * return), so the factory satisfies the Rules of Hooks across re-renders.
+ */
+export function createTouchAwareComponent(props: {
+  Root: React.ComponentType<Record<string, unknown>>;
+  Trigger: React.ComponentType<Record<string, unknown>>;
+  autoDismissMs?: number;
+  keepOpenOnPortal?: boolean;
+}) {
+  const { Root, Trigger, autoDismissMs, keepOpenOnPortal } = props;
+  const TouchAware = (componentProps: Record<string, unknown>) => {
+    const isTouch = useIsTouch();
+    const { open, setOpen, cloneTrigger } = useTouchToggleTrigger({
+      isTrigger: (child) => child.type === Trigger,
+      autoDismissMs,
+      keepOpenOnPortal,
+    });
+    if (!isTouch) {
+      return <Root {...componentProps} />;
+    }
+    return (
+      <Root open={open} onOpenChange={setOpen} {...componentProps}>
+        {cloneTrigger(componentProps.children as React.ReactNode)}
+      </Root>
+    );
+  };
+  return TouchAware;
 }

@@ -17,7 +17,12 @@ import { useDndSensors } from "@/hooks/useDndSensors";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { haptic } from "@/lib/haptics";
 import { type LayoutMode, TierLayout } from "./TierLayout";
-import type { TierGroupConfig, TierItemData } from "./tierTableTypes";
+import { useTapToPlace } from "./useTapToPlace";
+import {
+  findAnchorNeighbor,
+  type TierGroupConfig,
+  type TierItemData,
+} from "./tierTableTypes";
 
 /**
  * Simplified TierTable props - minimal interface for tier list implementations.
@@ -99,7 +104,6 @@ export function TierTable<T extends TierItemData, K extends string>({
    * screen — dragging to it is impractical. Tapping a card arms it, tapping a
    * tier cell places it. Drag-and-drop is unaffected.
    */
-  const [pickedId, setPickedId] = useState<string | null>(null);
 
   // Sync local state with props when not dragging
   useEffect(() => {
@@ -107,11 +111,6 @@ export function TierTable<T extends TierItemData, K extends string>({
       setLocalAssignments(tierAssignments);
     }
   }, [tierAssignments, activeItem]);
-
-  // Clear a stale pick when the item leaves the list (filter/tab change).
-  useEffect(() => {
-    if (pickedId && !itemsById[pickedId]) setPickedId(null);
-  }, [pickedId, itemsById]);
 
   // Debounce ref for drag over updates
   const dragOverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -424,24 +423,16 @@ export function TierTable<T extends TierItemData, K extends string>({
   const onTierAssignment = handleTierAssignmentInternal;
   const onRemoveFromTiers = handleRemoveFromTiersInternal;
 
-  /** Tap a card: arm it, or disarm if it was already armed. */
-  const handleSelectItem = (id: string) => {
-    if (!isTouch) return;
-    setPickedId((prev) => (prev === id ? null : id));
-  };
-
-  /** Tap a tier cell: place the armed card there (append to the end). */
-  const handlePlaceInTier = (tier: Tier) => {
-    if (!pickedId) return;
-    const item = itemsById[pickedId];
-    setPickedId(null);
-    if (!item) return;
-    if (tier === "Pool") {
-      onRemoveFromTiers(pickedId);
-      return;
-    }
-    onTierAssignment(pickedId, null, tier, "right");
-  };
+  // Tap-to-place: arm on item tap, place on cell tap. Hook is called after
+  // the handlers above exist; React only requires a stable call order across
+  // renders, not that hooks sit at the top.
+  const { pickedId, handleSelectItem, handlePlaceInTier, clearPick } =
+    useTapToPlace({
+      isTouch,
+      itemsById,
+      onRemoveFromTiers,
+      onTierAssignment,
+    });
 
   const handleDragEnd = (event: DragEndEvent) => {
     // Clear any pending update
@@ -485,12 +476,10 @@ export function TierTable<T extends TierItemData, K extends string>({
     }
 
     // Find the neighbor to anchor the drop
-    const neighbor = Object.entries(localAssignments).find(
-      (entry) => entry[1].tier === tier && entry[1].position === position + 1
-    );
+    const neighbor = findAnchorNeighbor(localAssignments, tier, position);
 
     if (neighbor) {
-      onTierAssignment(activeId, neighbor[0], tier, "left");
+      onTierAssignment(activeId, neighbor.neighborId, tier, "left");
     } else {
       // No neighbor after, so we are at the end
       onTierAssignment(activeId, null, tier, "right");
@@ -583,7 +572,7 @@ export function TierTable<T extends TierItemData, K extends string>({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setPickedId(null)}
+                  onClick={clearPick}
                   className="min-h-11 px-2 text-xs font-medium text-primary"
                 >
                   {t.ui("common.cancel")}

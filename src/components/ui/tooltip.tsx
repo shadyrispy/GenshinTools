@@ -2,8 +2,7 @@ import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 
 import { cn } from "@/lib/utils"
-import { useIsTouch } from "@/hooks/useMediaQuery"
-import { useTouchToggleTrigger } from "@/components/ui/touch-toggle-trigger"
+import { createTouchAwareComponent } from "@/components/ui/touch-toggle-trigger"
 
 const TooltipProvider = TooltipPrimitive.Provider
 
@@ -28,39 +27,16 @@ const TooltipContent = React.forwardRef<
 TooltipContent.displayName = TooltipPrimitive.Content.displayName
 
 /**
- * TouchTooltip - On touch devices there is no hover, so the tooltip cannot open
- * on hover. For triggers that have no own click handler we toggle the tooltip on
- * tap. If the trigger (or its asChild child) already owns a click handler (e.g. it
- * opens a drawer or navigates), we leave that handler untouched and keep the
- * tooltip inert, so the underlying interaction still works exactly as on desktop.
- * Read-only content, so a tap-opened tooltip auto-dismisses after a few seconds.
+ * On touch devices there is no hover, so the tooltip cannot open on hover. The
+ * factory gives the trigger a tap-to-toggle handler (unless it already owns a
+ * click handler, in which case the tooltip stays inert and the underlying
+ * interaction works exactly as on desktop). Read-only content, so a tap-opened
+ * tooltip auto-dismisses after a few seconds.
  */
-function TouchTooltip({
-  children,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) {
-  const { open, setOpen, cloneTrigger } = useTouchToggleTrigger({
-    isTrigger: (child) => child.type === TooltipTrigger,
-    autoDismissMs: 4000,
-  })
-  return (
-    <TooltipPrimitive.Root open={open} onOpenChange={setOpen} {...props}>
-      {cloneTrigger(children)}
-    </TooltipPrimitive.Root>
-  )
-}
-
-function Tooltip({
-  children,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) {
-  const isTouch = useIsTouch()
-  if (isTouch) {
-    return <TouchTooltip {...props}>{children}</TouchTooltip>
-  }
-  return (
-    <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>
-  )
-}
+const Tooltip = createTouchAwareComponent({
+  Root: TooltipPrimitive.Root,
+  Trigger: TooltipPrimitive.Trigger,
+  autoDismissMs: 4000,
+})
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }

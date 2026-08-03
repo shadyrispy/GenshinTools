@@ -10,17 +10,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { ActionConfig } from "@/components/layout/AppBar";
 import { WideLayout } from "@/components/layout/WideLayout";
-import { ClearAllControl } from "@/components/shared/ClearAllControl";
 import type { ChipColor } from "@/components/shared/colors";
 import type { ControlHandle } from "@/components/shared/controlHandle";
-import { ExportControl } from "@/components/shared/ExportControl";
 import { FilterChip } from "@/components/shared/FilterChip";
 import { FilterChipGroup } from "@/components/shared/FilterChipGroup";
-import { ImportControl } from "@/components/shared/ImportControl";
 import { OwnedOnlyTooltip } from "@/components/shared/OwnedOnlyTooltip";
 import { WeaponTooltip } from "@/components/shared/WeaponTooltip";
 import { downloadTierListImage } from "@/components/tier-list/downloadTierListImage";
 import { SimpleTierListManagerDialog } from "@/components/tier-list/SimpleTierListManagerDialog";
+import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import { TierCustomizationDialog } from "@/components/tier-list/TierCustomizationDialog";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type { TierGroupConfig } from "@/components/tier-list/tierTableTypes";
@@ -366,25 +364,17 @@ export function WeaponTierListView({ onActions }: WeaponTierListViewProps) {
   return (
     <>
       {/* Control dialogs - render without triggers, opened via ref */}
-      <ImportControl<TierListData>
-        ref={importRef}
-        options={presetOptions}
+      <TierListDialogs
+        importRef={importRef}
+        exportRef={exportRef}
+        clearRef={clearRef}
+        presetOptions={presetOptions}
         loadPreset={loadPreset}
-        onApply={handleImport}
-        onLocalImport={handleImport}
-        variant="tier-list"
-      />
-      <ExportControl
-        ref={exportRef}
+        onImport={handleImport}
         onExport={handleExport}
-        variant="tier-list"
-        defaultAuthor={author}
-        defaultDescription={description || customTitle}
-      />
-      <ClearAllControl
-        ref={clearRef}
-        onConfirm={handleClear}
-        variant="tier-list"
+        author={author}
+        description={description || customTitle}
+        onClear={handleClear}
       />
 
       <WideLayout

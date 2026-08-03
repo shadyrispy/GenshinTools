@@ -11,13 +11,11 @@ import { toast } from "sonner";
 import type { ActionConfig } from "@/components/layout/AppBar";
 import { WideLayout } from "@/components/layout/WideLayout";
 import { ArtifactTooltip } from "@/components/shared/ArtifactTooltip";
-import { ClearAllControl } from "@/components/shared/ClearAllControl";
 import type { ControlHandle } from "@/components/shared/controlHandle";
-import { ExportControl } from "@/components/shared/ExportControl";
-import { ImportControl } from "@/components/shared/ImportControl";
 import { downloadTierListImage } from "@/components/tier-list/downloadTierListImage";
 import { SimpleTierListManagerDialog } from "@/components/tier-list/SimpleTierListManagerDialog";
 import { TierCustomizationDialog } from "@/components/tier-list/TierCustomizationDialog";
+import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type { TierGroupConfig } from "@/components/tier-list/tierTableTypes";
 import {
@@ -346,25 +344,17 @@ export function ArtifactTierListView({ onActions }: ArtifactTierListViewProps) {
 
   return (
     <>
-      <ImportControl<TierListData>
-        ref={importRef}
-        options={[]}
+      <TierListDialogs
+        importRef={importRef}
+        exportRef={exportRef}
+        clearRef={clearRef}
+        presetOptions={[]}
         loadPreset={loadPreset}
-        onApply={handleImport}
-        onLocalImport={handleImport}
-        variant="tier-list"
-      />
-      <ExportControl
-        ref={exportRef}
+        onImport={handleImport}
         onExport={handleExport}
-        variant="tier-list"
-        defaultAuthor={author}
-        defaultDescription={description || customTitle}
-      />
-      <ClearAllControl
-        ref={clearRef}
-        onConfirm={handleClear}
-        variant="tier-list"
+        author={author}
+        description={description || customTitle}
+        onClear={handleClear}
       />
 
       <WideLayout
