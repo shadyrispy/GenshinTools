@@ -450,7 +450,7 @@ export function CharacterTierListView({
               variant="secondary"
               size="sm"
               onClick={() => setIsCustomizeDialogOpen(true)}
-              className="gap-2 bg-yellow-700 hover:bg-yellow-800 text-white max-sm:h-11"
+              className="gap-2 bg-yellow-700 hover:bg-yellow-800 text-white"
               data-tour-step-id="tl-customize"
             >
               <Wrench className="w-4 h-4" />
@@ -462,7 +462,7 @@ export function CharacterTierListView({
               variant="secondary"
               size="sm"
               onClick={() => setIsManagerDialogOpen(true)}
-              className="gap-2 bg-teal-700 hover:bg-teal-800 text-white max-sm:h-11"
+              className="gap-2 bg-teal-700 hover:bg-teal-800 text-white"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span className="hidden sm:inline">

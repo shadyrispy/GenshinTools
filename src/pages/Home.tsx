@@ -12,6 +12,7 @@ import { FeatureCard } from "@/components/home/FeatureCard";
 import { FeatureMatrix } from "@/components/home/FeatureMatrix";
 import { WelcomeGuideManual } from "@/components/home/WelcomeGuideManual";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { PAGE_SCROLL_ATTR } from "@/components/layout/PageScrollPane";
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { WhatsNew } from "@/components/shared/WhatsNew";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,10 @@ export default function Home() {
 
   return (
     <PageLayout standaloneUtilityActions>
-      <div data-page-scroll="" className="h-full w-full overflow-y-auto">
+      <div
+        {...{ [PAGE_SCROLL_ATTR]: true }}
+        className="h-full w-full overflow-y-auto"
+      >
         <div className="container mx-auto px-8 pb-4 min-h-full flex flex-col gap-6 overflow-x-hidden">
           {/* Hero Section */}
           <div className="text-center space-y-1 pb-0">

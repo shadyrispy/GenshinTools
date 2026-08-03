@@ -1,5 +1,9 @@
 import { ArrowLeft } from "lucide-react";
 import { useCallback, useRef } from "react";
+import {
+  PAGE_SCROLL_ATTR,
+  PageScrollPane,
+} from "@/components/layout/PageScrollPane";
 import { Button } from "@/components/ui/button";
 import { useGlobalScroll } from "@/hooks/useGlobalScroll";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -91,25 +95,17 @@ export function SidebarDetailLayout({
               {backLabel}
             </Button>
           </div>
-          <div
-            data-page-scroll=""
-            className="flex-1 min-h-0 overflow-y-auto pb-4"
-          >
-            {children}
-          </div>
+          <PageScrollPane className="pb-4">{children}</PageScrollPane>
         </div>
       );
     }
 
     return (
-      <div
-        data-page-scroll=""
-        className="flex flex-col h-full overflow-y-auto container mx-auto px-2"
-      >
+      <PageScrollPane className="flex flex-col h-full container mx-auto px-2">
         {banner}
         {header && <div className="shrink-0 pb-2 2xl:pb-4">{header}</div>}
         {mobileGrid ?? sidebar}
-      </div>
+      </PageScrollPane>
     );
   }
 
@@ -136,7 +132,7 @@ export function SidebarDetailLayout({
         </aside>
         <main
           ref={mainRef}
-          data-page-scroll=""
+          {...{ [PAGE_SCROLL_ATTR]: true }}
           className="flex-1 min-w-0 overflow-y-auto"
         >
           {children}

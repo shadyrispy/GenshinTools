@@ -133,7 +133,7 @@ const WeightedSelectTrigger = React.forwardRef<
                 aria-label={decreaseLabel}
                 disabled={currentPercent <= WEIGHT_MIN}
                 onClick={() => stepWeight(-1)}
-                className="size-8 max-sm:size-11 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
+                className="size-8 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
               >
                 <Minus className="size-4" />
               </Button>
@@ -152,7 +152,7 @@ const WeightedSelectTrigger = React.forwardRef<
                 aria-label={increaseLabel}
                 disabled={currentPercent >= WEIGHT_MAX}
                 onClick={() => stepWeight(1)}
-                className="size-8 max-sm:size-11 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
+                className="size-8 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
               >
                 <Plus className="size-4" />
               </Button>
@@ -169,7 +169,7 @@ const WeightedSelectTrigger = React.forwardRef<
                     // setPopoverOpen(false); // keep open for tweaking
                   }}
                   className={cn(
-                    "h-8 max-sm:h-11 flex-1 text-xs px-0 border-slate-700 hover:bg-slate-800 hover:text-white transition-colors",
+                    "h-8 flex-1 text-xs px-0 border-slate-700 hover:bg-slate-800 hover:text-white transition-colors",
                     weight === preset &&
                       "bg-amber-500/20 text-amber-100 border-amber-500/50"
                   )}

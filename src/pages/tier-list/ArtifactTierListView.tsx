@@ -376,7 +376,7 @@ export function ArtifactTierListView({ onActions }: ArtifactTierListViewProps) {
               size="sm"
               aria-label={t.ui("buttons.customize")}
               onClick={() => setIsCustomizeDialogOpen(true)}
-              className="gap-2 bg-yellow-600 hover:bg-yellow-700 text-white max-sm:h-11"
+              className="gap-2 bg-yellow-600 hover:bg-yellow-700 text-white"
             >
               <Settings className="w-4 h-4" />
               <span className="hidden sm:inline">
@@ -388,7 +388,7 @@ export function ArtifactTierListView({ onActions }: ArtifactTierListViewProps) {
               size="sm"
               aria-label={t.ui("tierList.manageLists")}
               onClick={() => setIsManagerDialogOpen(true)}
-              className="gap-2 bg-teal-700 hover:bg-teal-800 text-white max-sm:h-11"
+              className="gap-2 bg-teal-700 hover:bg-teal-800 text-white"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span className="hidden sm:inline">

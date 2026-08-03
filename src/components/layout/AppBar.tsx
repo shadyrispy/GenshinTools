@@ -22,6 +22,8 @@ import {
   getNavigationConfig,
   type TabConfig,
 } from "@/components/layout/appNavigation";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { PAGE_SCROLL_ATTR } from "@/components/layout/PageScrollPane";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -173,8 +175,7 @@ export function AppBar({
     const handleScroll = (event: Event) => {
       const target = event.target;
       const isPagePane =
-        target instanceof HTMLElement &&
-        target.hasAttribute("data-page-scroll");
+        target instanceof HTMLElement && target.hasAttribute(PAGE_SCROLL_ATTR);
       const isDocument = target === document || target === window;
       if (!isPagePane && !isDocument) return;
 
@@ -724,7 +725,9 @@ export function AppBar({
         </div>
       </header>
 
-      {/* Desktop Tab Bar - rendered below AppBar when tabs are provided */}
+      {/* Tab Bar - rendered below AppBar when tabs are provided.
+          Single source: desktop pill on md+, MobileTabBar below md. Pages
+          stop mounting their own copy (A3, phase5). */}
       {hasTabs && (
         <div
           className={cn(
@@ -755,6 +758,14 @@ export function AppBar({
             </div>
           </div>
         </div>
+      )}
+      {hasTabs && (
+        <MobileTabBar
+          tabs={tabs ?? []}
+          activeTab={activeTab ?? ""}
+          onTabChange={(tab) => onTabChange?.(tab)}
+          label={t.ui("common.sections")}
+        />
       )}
       <AccountFeedbackDialog
         open={isFeedbackOpen}

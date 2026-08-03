@@ -1,3 +1,4 @@
+import { PageScrollPane } from "@/components/layout/PageScrollPane";
 import { cn } from "@/lib/utils";
 
 interface ScrollLayoutProps {
@@ -43,15 +44,11 @@ export function ScrollLayout({
         </div>
       )}
       {/* Scrollable body */}
-      <div
-        ref={bodyRef}
-        data-page-scroll=""
-        className="flex-1 min-h-0 overflow-y-auto"
-      >
+      <PageScrollPane ref={bodyRef}>
         <div className={cn("container min-h-full pb-4", bodyClassName)}>
           {children}
         </div>
-      </div>
+      </PageScrollPane>
     </div>
   );
 }

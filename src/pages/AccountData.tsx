@@ -18,7 +18,6 @@ import { ScoreChangeAnnouncement } from "@/components/account-data/ScoreChangeAn
 import { BuildsDefaultPresetPrompt } from "@/components/artifact-builds/BuildsDefaultPresetPrompt";
 import type { ActionConfig } from "@/components/layout/AppBar";
 import { getTabsForRoute } from "@/components/layout/appNavigation";
-import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { PageLayout } from "@/components/layout/PageLayout";
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { EmptyState } from "@/components/shared/EmptyState";
@@ -553,13 +552,6 @@ export default function AccountDataPage() {
     >
       <BuildsDefaultPresetPrompt />
       <ScoreChangeAnnouncement />
-
-      <MobileTabBar
-        tabs={tabs}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        label={t.ui("accountData.tabs")}
-      />
 
       {/* Control dialogs - render without triggers, opened via ref */}
       <AccountImportControl

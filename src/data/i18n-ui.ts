@@ -3,6 +3,8 @@ export const i18nUiData = {
     /** Aria labels for numeric stepper buttons (e.g. the weight chip). */
     decrease: { en: "Decrease", zh: "减少" },
     increase: { en: "Increase", zh: "增加" },
+    /** Accessible name for the mobile section tab bar rendered in AppBar. */
+    sections: { en: "Page sections", zh: "页面分区" },
     search: { en: "Search...", zh: "搜索..." },
     clear: { en: "Clear", zh: "清除" },
     clearAccountData: { en: "Clear Account Data", zh: "清除账号数据" },
@@ -598,8 +600,6 @@ export const i18nUiData = {
   },
 
   accountData: {
-    /** Accessible name for the mobile section tab bar (AccountData page). */
-    tabs: { en: "Account Data sections", zh: "账号数据分区" },
     characters: { en: "Characters", zh: "角色" },
     inventory: { en: "Inventory", zh: "仓库" },
     recommendations: { en: "Recommendations", zh: "提分推荐" },
@@ -2042,8 +2042,6 @@ export const i18nUiData = {
     passChance: { en: "Pass chance", zh: "达标概率" },
   },
   configure: {
-    /** Accessible name for the mobile section tab bar (Artifact Builds page). */
-    tabs: { en: "Artifact build sections", zh: "配装分区" },
     noChars: { en: "No characters found", zh: "没有找到角色" },
     noCharsDesc: {
       en: "Try adjusting your filters to see more characters",

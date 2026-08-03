@@ -220,13 +220,14 @@ describe("AppBar", () => {
       <AppBar tabs={tabs} activeTab="tab1" onTabChange={mockTabChange} />
     );
 
-    // Rendered in desktop view usually (hidden on mobile, but JSDOM default is usually wide enough or we assume visibility)
-    // Note: The component uses `hidden md:block`. Window innerWidth in JSDOM defaults to 1024 often.
-    // Let's verify Tab 1 is present.
-    expect(screen.getByText("Tab 1")).toBeInTheDocument();
-    expect(screen.getByText("Tab 2")).toBeInTheDocument();
+    // The tab bar is rendered twice by design: the desktop pill (hidden
+    // md:block) and the MobileTabBar (md:hidden), both driven by the same
+    // tabs. JSDOM does not apply the CSS breakpoints, so both are queryable —
+    // use getAllByText and assert the count.
+    expect(screen.getAllByText("Tab 1")).toHaveLength(2);
+    expect(screen.getAllByText("Tab 2")).toHaveLength(2);
 
-    fireEvent.click(screen.getByText("Tab 2"));
+    fireEvent.click(screen.getAllByText("Tab 2")[0]);
     expect(mockTabChange).toHaveBeenCalledWith("tab2");
   });
 

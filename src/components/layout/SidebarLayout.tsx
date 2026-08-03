@@ -1,5 +1,6 @@
 import { Filter, type LucideIcon } from "lucide-react";
 import { type RefObject, useRef, useState } from "react";
+import { PAGE_SCROLL_ATTR } from "@/components/layout/PageScrollPane";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -72,7 +73,7 @@ export function SidebarLayout({
       <div className="lg:hidden shrink-0">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className="gap-2 max-sm:h-11">
+            <Button variant="outline" className="gap-2">
               <TriggerIcon className="h-4 w-4" />
               {triggerLabel}
               {activeFilterCount > 0 && (
@@ -107,7 +108,7 @@ export function SidebarLayout({
       ) : (
         <main
           ref={internalMainRef}
-          data-page-scroll=""
+          {...{ [PAGE_SCROLL_ATTR]: true }}
           className="flex-1 min-w-0 overflow-y-auto"
         >
           {children}
