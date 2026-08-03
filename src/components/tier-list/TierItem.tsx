@@ -112,6 +112,9 @@ function TierItemComponent<T extends TierItemData>({
         // the touchmove as a scroll, fires pointercancel, and the drag never
         // starts — which is why pool cards could not be dragged on a phone.
         "touch-none select-none [-webkit-touch-callout:none]",
+        // A 4px frame turns the 48px compact icon into a 56×56 touch target
+        // (Apple HIG floor + plan 4.4-4). Harmless padding on desktop sizes.
+        "p-1",
         selected &&
           "ring-2 ring-primary ring-offset-2 ring-offset-background rounded-md",
         disabled && "opacity-50 cursor-not-allowed"

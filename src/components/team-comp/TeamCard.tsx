@@ -168,7 +168,7 @@ export const TeamCard = memo(
           {dragHandleProps ? (
             <div
               {...dragHandleProps}
-              className="text-muted-foreground w-10 min-w-10 min-h-10 xl:w-5 xl:min-w-5 shrink-0 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
+              className="text-muted-foreground w-11 min-w-11 min-h-11 xl:w-5 xl:min-w-5 shrink-0 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
             >
               <GripVertical className="w-3.5 h-3.5" />
             </div>

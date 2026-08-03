@@ -79,7 +79,7 @@ function LinkedBuildSection({
         <Button
           variant="ghost"
           size="sm"
-          className="gap-1.5 text-xs h-7"
+          className="gap-1.5 text-xs h-7 max-sm:h-11"
           onClick={() => newBuild(character.id)}
         >
           <Plus className="h-3 w-3" />
@@ -127,7 +127,11 @@ function LinkedAccountSection({ character }: { character: CharacterResource }) {
         </h3>
         {!charData && (
           <Link to="/account-data/characters">
-            <Button variant="ghost" size="sm" className="gap-1.5 text-xs h-7">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 text-xs h-7 max-sm:h-11"
+            >
               {t.ui("archive.goToAccountData")}
               <ChevronRight className="h-3 w-3" />
             </Button>

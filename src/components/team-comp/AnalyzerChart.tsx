@@ -93,6 +93,13 @@ export function AnalyzerChart({ result, charIds }: AnalyzerChartProps) {
                 />
               }
               wrapperStyle={{ pointerEvents: "none", zIndex: 50 }}
+              // Recharts answers touch taps the same way it answers mouse hover;
+              // the vertical cursor gives the tap an explicit hit point (4.6-4).
+              cursor={{
+                stroke: "hsl(var(--primary))",
+                strokeDasharray: "3 3",
+                strokeOpacity: 0.5,
+              }}
             />
             <Line
               type="monotone"

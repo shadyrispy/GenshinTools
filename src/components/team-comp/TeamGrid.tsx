@@ -680,6 +680,9 @@ export function TeamGrid({
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragEnd={handleDragEnd}
+          // Reordering by grip across a long list needs the pane to scroll
+          // underneath; keep @dnd-kit's built-in auto-scroll explicit (plan 4.4-2).
+          autoScroll={{ layoutShiftCompensation: false }}
         >
           <SortableContext
             items={filteredTeamIds}

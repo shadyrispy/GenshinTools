@@ -108,7 +108,7 @@ export function SkillCard({ skill, characterId }: SkillCardProps) {
                                 setLevelAt(colIndex as 0 | 1, v as SkillLevel)
                               }
                             >
-                              <LightweightSelectTrigger className="h-7 min-w-[4.5rem] w-12 font-medium bg-gradient-select">
+                              <LightweightSelectTrigger className="h-7 max-sm:h-11 min-w-[4.5rem] w-12 font-medium bg-gradient-select">
                                 <LightweightSelectValue placeholder="Lv." />
                               </LightweightSelectTrigger>
                               <LightweightSelectContent>

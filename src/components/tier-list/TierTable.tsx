@@ -532,6 +532,10 @@ export function TierTable<T extends TierItemData, K extends string>({
       onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
+      // Dragging a pool card to a far tier needs the pane to scroll
+      // underneath. @dnd-kit enables this by default; make the intent
+      // explicit so a future refactor cannot silently drop it (plan 4.4-2).
+      autoScroll={{ layoutShiftCompensation: false }}
     >
       <div className="flex flex-col h-full">
         <div className="relative flex-1 h-full overflow-hidden">
