@@ -1,5 +1,8 @@
 export const i18nUiData = {
   common: {
+    /** Aria labels for numeric stepper buttons (e.g. the weight chip). */
+    decrease: { en: "Decrease", zh: "减少" },
+    increase: { en: "Increase", zh: "增加" },
     search: { en: "Search...", zh: "搜索..." },
     clear: { en: "Clear", zh: "清除" },
     clearAccountData: { en: "Clear Account Data", zh: "清除账号数据" },
@@ -2039,6 +2042,8 @@ export const i18nUiData = {
     passChance: { en: "Pass chance", zh: "达标概率" },
   },
   configure: {
+    /** Accessible name for the mobile section tab bar (Artifact Builds page). */
+    tabs: { en: "Artifact build sections", zh: "配装分区" },
     noChars: { en: "No characters found", zh: "没有找到角色" },
     noCharsDesc: {
       en: "Try adjusting your filters to see more characters",

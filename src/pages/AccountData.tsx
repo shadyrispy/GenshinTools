@@ -18,6 +18,7 @@ import { ScoreChangeAnnouncement } from "@/components/account-data/ScoreChangeAn
 import { BuildsDefaultPresetPrompt } from "@/components/artifact-builds/BuildsDefaultPresetPrompt";
 import type { ActionConfig } from "@/components/layout/AppBar";
 import { getTabsForRoute } from "@/components/layout/appNavigation";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { PageLayout } from "@/components/layout/PageLayout";
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { EmptyState } from "@/components/shared/EmptyState";
@@ -67,7 +68,6 @@ import {
   mergePartialAccountData,
 } from "@/lib/account-data/import/mergeAccountData";
 import type { AccountProfileId } from "@/lib/account-data/types";
-import { cn } from "@/lib/utils";
 import {
   CharacterView,
   type CharacterViewHandle,
@@ -554,45 +554,12 @@ export default function AccountDataPage() {
       <BuildsDefaultPresetPrompt />
       <ScoreChangeAnnouncement />
 
-      {/*
-        Mobile tab bar. The desktop tab bar in AppBar is `hidden md:block`, so
-        below md the six section tabs were only reachable through the hamburger
-        menu — two taps in the corner. This restores one-tap switching and keeps
-        the 44px floor. It sits above the tab content as a flex sibling, so it
-        stays put while the content pane scrolls beneath it (scroll containment
-        lives inside each TabsContent, not on this wrapper).
-      */}
-      <nav
-        aria-label={t.ui("accountData.tabs")}
-        className="md:hidden flex-shrink-0 border-b border-border/50 bg-card/20 backdrop-blur-sm z-40"
-      >
-        <div className="overflow-x-auto scrollbar-none">
-          <div className="flex items-stretch gap-1 px-2 py-1.5 w-max">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.value;
-              return (
-                <button
-                  key={tab.value}
-                  type="button"
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setActiveTab(tab.value)}
-                  className={cn(
-                    "inline-flex items-center justify-center gap-1.5 min-h-11 min-w-20 px-3 rounded-lg text-sm whitespace-nowrap transition-colors",
-                    isActive
-                      ? "bg-primary/60 text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {tab.icon && (
-                    <tab.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  )}
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
+      <MobileTabBar
+        tabs={tabs}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        label={t.ui("accountData.tabs")}
+      />
 
       {/* Control dialogs - render without triggers, opened via ref */}
       <AccountImportControl

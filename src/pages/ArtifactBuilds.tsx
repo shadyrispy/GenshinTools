@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { BuildsDefaultPresetPrompt } from "@/components/artifact-builds/BuildsDefaultPresetPrompt";
 import type { ActionConfig } from "@/components/layout/AppBar";
 import { getTabsForRoute } from "@/components/layout/appNavigation";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ClearAllControl } from "@/components/shared/ClearAllControl";
 import type { ControlHandle } from "@/components/shared/controlHandle";
@@ -207,6 +208,13 @@ export default function ArtifactBuildsPage() {
       clearLabel={t.ui("common.clearBuilds")}
     >
       <BuildsDefaultPresetPrompt />
+
+      <MobileTabBar
+        tabs={tabs}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        label={t.ui("configure.tabs")}
+      />
 
       {/* Control dialogs - render without triggers, opened via ref */}
       <ImportControl<BuildPayloadV5>

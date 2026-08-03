@@ -72,7 +72,7 @@ export function SidebarLayout({
       <div className="lg:hidden shrink-0">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 max-sm:h-11">
               <TriggerIcon className="h-4 w-4" />
               {triggerLabel}
               {activeFilterCount > 0 && (

@@ -7,9 +7,14 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Minus, Plus } from "lucide-react";
 import * as React from "react";
 import { useState } from "react";
+
+/** Tap increment for the weight stepper. 1% steps are unusable with a thumb. */
+const WEIGHT_STEP = 5;
+const WEIGHT_MIN = 1;
+const WEIGHT_MAX = 100;
 
 // Forked primitives from LightweightSelect, simplified for specific use case
 const WeightedSelectPrimitive = SelectPrimitive.Root;
@@ -23,8 +28,11 @@ const WeightedSelectTrigger = React.forwardRef<
     onWeightChange: (val: number) => void;
     weightLabel?: string;
     weightPresets?: number[];
+    /** Aria labels for the stepper. Defaults match `weightLabel`'s convention. */
+    decreaseLabel?: string;
+    increaseLabel?: string;
   }
->(({ className, children, weight, onWeightChange, weightLabel = "Weight", weightPresets = [50, 75, 90, 100], ...props }, ref) => {
+>(({ className, children, weight, onWeightChange, weightLabel = "Weight", weightPresets = [50, 75, 90, 100], decreaseLabel = "Decrease", increaseLabel = "Increase", ...props }, ref) => {
   const [popoverOpen, setPopoverOpen] = useState(false);
 
   // Stop propagation to prevent selecting the select trigger when clicking weight
@@ -35,6 +43,16 @@ const WeightedSelectTrigger = React.forwardRef<
   };
 
   const currentPercent = Math.round(weight);
+
+  // Snap to the step grid so repeated taps from an off-grid value (e.g. 73
+  // loaded from a preset) still land on round numbers.
+  const stepWeight = (direction: 1 | -1) => {
+    const snapped =
+      direction > 0
+        ? Math.floor(currentPercent / WEIGHT_STEP) * WEIGHT_STEP + WEIGHT_STEP
+        : Math.ceil(currentPercent / WEIGHT_STEP) * WEIGHT_STEP - WEIGHT_STEP;
+    onWeightChange(Math.min(WEIGHT_MAX, Math.max(WEIGHT_MIN, snapped)));
+  };
 
   const getWeightColor = (val: number) => {
     if (val === 100) return "text-amber-500 font-bold";
@@ -48,8 +66,8 @@ const WeightedSelectTrigger = React.forwardRef<
     <div
       className={cn(
         // 28px is fine for a mouse but far below the comfortable touch target,
-        // so the whole chip grows to 40px below `sm`.
-        "flex h-7 max-sm:h-10 items-center rounded-md border border-input shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring hover:brightness-110 transition-all",
+        // so the whole chip grows to the 44px floor below `sm`.
+        "flex h-7 max-sm:h-11 items-center rounded-md border border-input shadow-sm ring-offset-background focus-within:ring-1 focus-within:ring-ring hover:brightness-110 transition-all",
         // Gradient background
         "bg-gradient-select",
         className
@@ -102,14 +120,43 @@ const WeightedSelectTrigger = React.forwardRef<
               </div>
             </div>
 
-            <Slider
-              value={[weight]}
-              min={1}
-              max={100}
-              step={1}
-              onValueChange={([val]) => onWeightChange(val)}
-              className="[&_.bg-primary]:bg-amber-500"
-            />
+            {/*
+              Stepper flanks the slider: dragging a 1%-step thumb to an exact
+              value with a thumb is guesswork, so −/+ give a deterministic way
+              in. Both buttons clear 44px on touch.
+            */}
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                aria-label={decreaseLabel}
+                disabled={currentPercent <= WEIGHT_MIN}
+                onClick={() => stepWeight(-1)}
+                className="size-8 max-sm:size-11 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
+              >
+                <Minus className="size-4" />
+              </Button>
+              <Slider
+                value={[weight]}
+                min={WEIGHT_MIN}
+                max={WEIGHT_MAX}
+                step={1}
+                onValueChange={([val]) => onWeightChange(val)}
+                className="flex-1 [&_.bg-primary]:bg-amber-500"
+              />
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                aria-label={increaseLabel}
+                disabled={currentPercent >= WEIGHT_MAX}
+                onClick={() => stepWeight(1)}
+                className="size-8 max-sm:size-11 shrink-0 border-slate-700 hover:bg-slate-800 hover:text-white"
+              >
+                <Plus className="size-4" />
+              </Button>
+            </div>
 
             <div className="flex justify-between gap-1">
               {weightPresets.map((preset) => (
@@ -122,7 +169,7 @@ const WeightedSelectTrigger = React.forwardRef<
                     // setPopoverOpen(false); // keep open for tweaking
                   }}
                   className={cn(
-                    "h-6 flex-1 text-xs px-0 border-slate-700 hover:bg-slate-800 hover:text-white transition-colors",
+                    "h-8 max-sm:h-11 flex-1 text-xs px-0 border-slate-700 hover:bg-slate-800 hover:text-white transition-colors",
                     weight === preset &&
                       "bg-amber-500/20 text-amber-100 border-amber-500/50"
                   )}

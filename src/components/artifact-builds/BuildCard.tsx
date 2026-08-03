@@ -516,7 +516,17 @@ function BuildCardComponent({
                 </div>
               </div>
               <div className={cn("flex-1 min-w-0", "space-y-0.5 md:space-y-1")}>
-                <div className={cn("grid grid-cols-3 gap-1")}>
+                {/*
+                  Three side-by-side slot columns leave ~110px each at 375px,
+                  which is not enough for a 44px weight chip plus a readable
+                  stat label. Below `sm` each slot gets its own full-width row
+                  and lays its chips out two-up instead.
+                */}
+                <div
+                  className={cn(
+                    "grid grid-cols-3 gap-1 max-sm:grid-cols-1 max-sm:gap-2"
+                  )}
+                >
                   {mainStatSlots.map((slot) => {
                     const weightsKey = `${slot}Weights` as const;
                     return (
