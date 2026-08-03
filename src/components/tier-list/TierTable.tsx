@@ -4,14 +4,8 @@ import {
   type DragOverEvent,
   DragOverlay,
   type DragStartEvent,
-  KeyboardSensor,
-  MouseSensor,
   pointerWithin,
-  TouchSensor,
-  useSensor,
-  useSensors,
 } from "@dnd-kit/core";
-import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ItemIcon } from "@/components/shared/ItemIcon";
@@ -19,6 +13,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import type { Tier } from "@/data/enums";
 import { tiers } from "@/data/enums";
 import type { TierAssignment } from "@/data/types";
+import { useDndSensors } from "@/hooks/useDndSensors";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { haptic } from "@/lib/haptics";
 import { type LayoutMode, TierLayout } from "./TierLayout";
@@ -104,7 +99,6 @@ export function TierTable<T extends TierItemData, K extends string>({
    * screen — dragging to it is impractical. Tapping a card arms it, tapping a
    * tier cell places it. Drag-and-drop is unaffected.
    */
-  const isTouch = useMediaQuery("(pointer: coarse)");
   const [pickedId, setPickedId] = useState<string | null>(null);
 
   // Sync local state with props when not dragging
@@ -122,20 +116,7 @@ export function TierTable<T extends TierItemData, K extends string>({
   // Debounce ref for drag over updates
   const dragOverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const mouseSensor = useSensor(MouseSensor, {
-    activationConstraint: { distance: 5 },
-  });
-  const touchSensor = useSensor(TouchSensor, {
-    activationConstraint: { delay: 250, tolerance: 8 },
-  });
-  const keyboardSensor = useSensor(KeyboardSensor, {
-    coordinateGetter: sortableKeyboardCoordinates,
-  });
-  const sensors = useSensors(
-    ...(isTouch ? [] : [mouseSensor]),
-    touchSensor,
-    keyboardSensor
-  );
+  const { sensors, isTouch } = useDndSensors();
 
   const allTiers = useMemo(() => {
     return tiers.filter((tier) => !tierCustomization[tier]?.hidden);

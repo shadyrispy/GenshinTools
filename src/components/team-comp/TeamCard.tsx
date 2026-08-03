@@ -163,13 +163,17 @@ export const TeamCard = memo(
             "grayscale opacity-50 hover:grayscale-0 hover:opacity-100"
         )}
       >
-        {/* Header: Index + Reaction tags + Name + Context menu */}
-        <div className="flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 pt-2 xl:pt-3 pb-0.5 xl:pb-1">
+        {/* Header: Index + Reaction tags + Name + Context menu.
+            The whole header is the drag handle (plan 4.6-2): TouchSensor's
+            250ms delay means quick taps still reach the controls, and the
+            editable name input stops propagation so text selection never
+            starts a drag. The grip is a visual affordance only. */}
+        <div
+          {...dragHandleProps}
+          className="flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 pt-2 xl:pt-3 pb-0.5 xl:pb-1 touch-none cursor-grab active:cursor-grabbing"
+        >
           {dragHandleProps ? (
-            <div
-              {...dragHandleProps}
-              className="text-muted-foreground w-11 min-w-11 min-h-11 xl:w-5 xl:min-w-5 shrink-0 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
-            >
+            <div className="text-muted-foreground w-11 min-w-11 min-h-11 xl:w-5 xl:min-w-5 shrink-0 flex items-center justify-center">
               <GripVertical className="w-3.5 h-3.5" />
             </div>
           ) : (
@@ -196,6 +200,7 @@ export const TeamCard = memo(
               onUpdateComp({ ...teamComp, name: e.target.value })
             }
             placeholder={t.ui("teamComp.teamName")}
+            onPointerDown={(e) => e.stopPropagation()}
             className="font-semibold !text-xs xl:!text-sm bg-transparent border-none px-1.5 xl:px-2 h-6 xl:h-7 focus-visible:ring-1 text-foreground placeholder:text-muted-foreground flex-1 min-w-0"
           />
           <DropdownMenu>

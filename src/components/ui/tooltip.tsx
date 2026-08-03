@@ -1,9 +1,9 @@
 import * as React from "react"
 import * as TooltipPrimitive from "@radix-ui/react-tooltip"
 
-import { composeRefs } from "@/lib/composeRefs"
 import { cn } from "@/lib/utils"
 import { useIsTouch } from "@/hooks/useMediaQuery"
+import { useTouchToggleTrigger } from "@/components/ui/touch-toggle-trigger"
 
 const TooltipProvider = TooltipPrimitive.Provider
 
@@ -33,72 +33,19 @@ TooltipContent.displayName = TooltipPrimitive.Content.displayName
  * tap. If the trigger (or its asChild child) already owns a click handler (e.g. it
  * opens a drawer or navigates), we leave that handler untouched and keep the
  * tooltip inert, so the underlying interaction still works exactly as on desktop.
+ * Read-only content, so a tap-opened tooltip auto-dismisses after a few seconds.
  */
 function TouchTooltip({
   children,
   ...props
 }: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>) {
-  const [open, setOpen] = React.useState(false)
-  const triggerRef = React.useRef<HTMLElement | null>(null)
-
-  // A tap-opened tooltip has no "hover out" to close it, so without an explicit
-  // dismissal it would stay on screen forever. Close it on the next tap
-  // elsewhere, or automatically after long enough to read it.
-  React.useEffect(() => {
-    if (!open) return
-    const AUTO_DISMISS_MS = 4000
-    const timer = window.setTimeout(() => setOpen(false), AUTO_DISMISS_MS)
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target
-      // Taps on the trigger itself are handled by its onClick toggle below —
-      // closing here too would make the two updates cancel out.
-      if (target instanceof Node && triggerRef.current?.contains(target)) return
-      setOpen(false)
-    }
-    document.addEventListener("pointerdown", handlePointerDown, {
-      capture: true,
-    })
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener("pointerdown", handlePointerDown, {
-        capture: true,
-      })
-    }
-  }, [open])
-
-  const cloned = React.Children.map(children, (child) => {
-    if (React.isValidElement(child) && child.type === TooltipTrigger) {
-      const trigger = child as React.ReactElement<{
-        onClick?: (e: React.MouseEvent) => void
-        asChild?: boolean
-        children?: React.ReactNode
-        ref?: React.Ref<HTMLElement>
-      }>
-      // A trigger that already handles its own click (incl. an asChild child with
-      // its own onClick, e.g. a card that opens a drawer) must not be hijacked.
-      const innerChild = trigger.props.asChild
-        ? trigger.props.children
-        : undefined
-      const innerHasClick =
-        React.isValidElement(innerChild) &&
-        typeof (innerChild.props as { onClick?: unknown }).onClick ===
-          "function"
-      if (
-        typeof trigger.props.onClick === "function" ||
-        innerHasClick
-      ) {
-        return child
-      }
-      return React.cloneElement(trigger, {
-        ref: composeRefs(triggerRef, trigger.props.ref),
-        onClick: () => setOpen((v) => !v),
-      })
-    }
-    return child
+  const { open, setOpen, cloneTrigger } = useTouchToggleTrigger({
+    isTrigger: (child) => child.type === TooltipTrigger,
+    autoDismissMs: 4000,
   })
   return (
     <TooltipPrimitive.Root open={open} onOpenChange={setOpen} {...props}>
-      {cloned}
+      {cloneTrigger(children)}
     </TooltipPrimitive.Root>
   )
 }

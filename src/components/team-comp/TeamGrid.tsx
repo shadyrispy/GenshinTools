@@ -1,17 +1,7 @@
-import {
-  closestCenter,
-  DndContext,
-  type DragEndEvent,
-  KeyboardSensor,
-  MouseSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
+import { closestCenter, DndContext, type DragEndEvent } from "@dnd-kit/core";
 import {
   rectSortingStrategy,
   SortableContext,
-  sortableKeyboardCoordinates,
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -46,6 +36,7 @@ import {
 } from "@/data/gameStatsLoader";
 import { useActiveAccountData } from "@/hooks/useActiveAccount";
 import { useAutoDisableOwnedFilter } from "@/hooks/useAutoDisableOwnedFilter";
+import { useDndSensors } from "@/hooks/useDndSensors";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useHasAccountData, useIsOwned } from "@/hooks/useOwnership";
 import { haptic } from "@/lib/haptics";
@@ -439,21 +430,7 @@ export function TeamGrid({
     [filteredTeams]
   );
 
-  const isTouch = useMediaQuery("(pointer: coarse)");
-  const mouseSensor = useSensor(MouseSensor, {
-    activationConstraint: { distance: 5 },
-  });
-  const touchSensor = useSensor(TouchSensor, {
-    activationConstraint: { delay: 250, tolerance: 8 },
-  });
-  const keyboardSensor = useSensor(KeyboardSensor, {
-    coordinateGetter: sortableKeyboardCoordinates,
-  });
-  const sensors = useSensors(
-    ...(isTouch ? [] : [mouseSensor]),
-    touchSensor,
-    keyboardSensor
-  );
+  const { sensors } = useDndSensors();
 
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {
