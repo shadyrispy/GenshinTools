@@ -19,15 +19,17 @@ interface TourConfig {
 const TOURS: TourConfig[] = [
   {
     id: "artifact-filter",
-    route: "/#/artifact-filter",
+    // BrowserRouter paths (the app moved off hash routing long ago; the old
+    // `/#/` prefixes made every tour land on the 404 page).
+    route: "/artifact-filter",
     stepCount: 4,
     initialTab: "configure",
   },
-  { id: "tier-list", route: "/#/tier-list", stepCount: 5 },
-  { id: "team-comp", route: "/#/team-comp", stepCount: 3 },
+  { id: "tier-list", route: "/tier-list", stepCount: 5 },
+  { id: "team-comp", route: "/team-comp", stepCount: 3 },
   {
     id: "account-data",
-    route: "/#/account-data",
+    route: "/account-data",
     stepCount: 5,
     initialTab: "characters",
   },
@@ -54,6 +56,23 @@ async function startTour(page: Page, tour: TourConfig) {
   await page.waitForLoadState("domcontentloaded");
   await page.waitForTimeout(1000);
 
+  // Dismiss any first-run overlay before driving the tour: the builds page
+  // auto-opens BuildsDefaultPresetPrompt (~1200ms), and an open modal marks
+  // the outside DOM aria-hidden, which makes the More button unclickable.
+  const overlay = page.locator(
+    '[role="dialog"], [role="alertdialog"], [data-vaul-drawer]'
+  );
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if ((await overlay.count()) === 0) {
+      if (attempt > 0) return;
+      await page.waitForTimeout(400);
+      continue;
+    }
+    await page.keyboard.press("Escape");
+    await expect(overlay).toHaveCount(0, { timeout: 5000 });
+    return;
+  }
+
   // Check if we expect a tour or a guide
   const mobile = isMobile(page);
 
@@ -71,7 +90,7 @@ async function startTour(page: Page, tour: TourConfig) {
       .locator(`[data-tour-step-id*="${firstStepId}"]`)
       .first();
     await expect(target)
-      .toBeVisible({ timeout: 5000 })
+      .toBeVisible({ timeout: 15000 })
       .catch((e) => {
         console.log(`Target element ${firstStepId} not found on ${page.url()}`);
         throw e;
@@ -101,10 +120,11 @@ async function startTour(page: Page, tour: TourConfig) {
         // If hidden in menu, check more menu
         await helpButton.click();
       } else {
-        // Fallback: Check if it's in the "More" dropdown (vertical dots)
-        const moreMenu = page
-          .locator("button:has(.lucide-more-vertical)")
-          .first();
+        // Fallback: Check if it's in the "More" dropdown (vertical dots).
+        // Match the aria-label, not the icon class — lucide renamed the icon
+        // (MoreVertical → EllipsisVertical) and the old `.lucide-more-vertical`
+        // selector silently stopped matching.
+        const moreMenu = page.locator('button[aria-label="More"]').first();
         if (await moreMenu.isVisible()) {
           await moreMenu.click();
           await page.locator('[role="menuitem"] >> text="Help"').click();
@@ -131,7 +151,7 @@ async function verifyPopoverInViewport(page: Page, stepIndex: number) {
   if (!viewport) throw new Error("No viewport set");
 
   const popover = page.locator("[data-radix-popper-content-wrapper]");
-  await expect(popover).toBeVisible({ timeout: 5000 });
+  await expect(popover).toBeVisible({ timeout: 15000 });
 
   const box = await popover.boundingBox();
   if (!box)

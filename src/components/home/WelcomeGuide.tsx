@@ -70,12 +70,13 @@ export default function WelcomeGuide({
         <ResponsiveDialogTitle className="sr-only">
           {t.ui("greeting.dialogTitle")}
         </ResponsiveDialogTitle>
-        {/* Skip — right-aligned so the four-step walkthrough never traps a
-            returning user. Same semantics as the final CTA. */}
+        {/* Skip — sits left of the dialog's own Close (right-4 top-4), never
+            over it; a right-3 top-3 position intercepted the Close click on
+            touch and desktop. */}
         <button
           type="button"
           onClick={handleClose}
-          className="absolute right-3 top-3 z-10 inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          className="absolute right-12 top-2.5 z-10 inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
         >
           {t.ui("greeting.skip")}
         </button>
