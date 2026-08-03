@@ -25,10 +25,13 @@ export function useCanonicalTabRoute<T extends string>({
   const [searchParams] = useSearchParams();
 
   const legacyTab = searchParams.get("tab");
-  const activeTab = isValidTab(routeTab ?? null)
-    ? routeTab
+  // The type predicate narrows `routeTab ?? null`, not `routeTab` itself, so
+  // without the annotation the branches would infer `string | undefined` even
+  // though `defaultTab` guarantees a concrete value.
+  const activeTab: string = isValidTab(routeTab ?? null)
+    ? routeTab!
     : isValidTab(legacyTab)
-      ? legacyTab
+      ? legacyTab!
       : defaultTab;
 
   useEffect(() => {
