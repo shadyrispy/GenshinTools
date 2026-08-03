@@ -106,7 +106,7 @@ test.describe("mobile bottom navigation", () => {
     page,
   }) => {
     await gotoRoute(page, "/archive/characters");
-    const nav = page.getByRole("navigation", { name: /sections|功能分区/i });
+    const nav = page.getByRole("navigation", { name: "Sections", exact: true });
 
     if (!isMobileViewport(page)) {
       // `sm:hidden` — the element renders but must not be visible.
@@ -124,7 +124,7 @@ test.describe("mobile bottom navigation", () => {
     test.skip(!isMobileViewport(page), "mobile-only affordance");
 
     await gotoRoute(page, "/archive/characters");
-    const nav = page.getByRole("navigation", { name: /sections|功能分区/i });
+    const nav = page.getByRole("navigation", { name: "Sections", exact: true });
 
     await nav.getByRole("link").nth(3).tap();
     await expect(page).toHaveURL(/\/tier-list/);

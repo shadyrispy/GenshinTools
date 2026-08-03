@@ -4,11 +4,13 @@ import type {
   TierItemData,
 } from "@/components/tier-list/tierTableTypes";
 import type { Tier } from "@/data/enums";
+import { fireEvent } from "@testing-library/react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { render } from "../../utils/render";
 
 // Mock useMediaQuery to always return true for desktop mode
 vi.mock("@/hooks/useMediaQuery", () => ({
-  useMediaQuery: (query: string) => {
+  useMediaQuery: vi.fn((query: string) => {
     // Return true for desktop breakpoints to ensure TierTable renders in desktop mode
     if (
       query.includes("min-width: 1000px") ||
@@ -17,7 +19,7 @@ vi.mock("@/hooks/useMediaQuery", () => ({
       return true;
     }
     return false;
-  },
+  }),
   // Desktop by default in tests (touch=false) so tooltip/hover-card render their
   // hover (non-touch) variants — matches the module's real export surface.
   useIsTouch: () => false,
@@ -110,6 +112,50 @@ describe("TierTable", () => {
 
     const bennettItem = container.querySelector('[data-item-id="bennett"]');
     expect(bennettItem).toBeInTheDocument();
+  });
+
+  it("tap-to-place arms on item tap without bubbling a cell placement (4.4-3 double-fire)", () => {
+    // Force coarse pointer so tap-to-place activates.
+    vi.mocked(useMediaQuery).mockImplementation((query) => {
+      if (query.includes("pointer: coarse")) return true;
+      if (
+        query.includes("min-width: 1000px") ||
+        query.includes("min-width: 560px")
+      )
+        return true;
+      return false;
+    });
+
+    const { container } = render(<TierTable {...defaultProps} />);
+
+    const zhongli = container.querySelector('[data-item-id="zhongli"]')!;
+    const bennett = container.querySelector('[data-item-id="bennett"]')!;
+
+    // Tap the pool item: it arms, nothing is assigned yet.
+    fireEvent.click(zhongli);
+    expect(zhongli.getAttribute("data-selected")).toBeDefined();
+    expect(defaultProps.onAssignmentsChange).not.toHaveBeenCalled();
+
+    // Tap another pool item: it arms instead of bubbling to the Pool cell,
+    // which before the fix fired handlePlaceInTier("Pool") → remove + clear.
+    fireEvent.click(bennett);
+    expect(bennett.getAttribute("data-selected")).toBeDefined();
+    expect(defaultProps.onAssignmentsChange).not.toHaveBeenCalled();
+
+    // Tap the S tier cell (blank drop zone) while armed: places, once.
+    const sCell = container.querySelector('[data-tier="S"]')!;
+    fireEvent.click(sCell);
+    expect(defaultProps.onAssignmentsChange).toHaveBeenCalledTimes(1);
+
+    // Restore the module default for the rest of the file.
+    vi.mocked(useMediaQuery).mockImplementation((query) => {
+      if (
+        query.includes("min-width: 1000px") ||
+        query.includes("min-width: 560px")
+      )
+        return true;
+      return false;
+    });
   });
 
   it("hides tiers marked as hidden in tierCustomization", () => {
