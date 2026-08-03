@@ -122,7 +122,17 @@ function TierItemComponent<T extends TierItemData>({
       )}
       data-item-id={item.id}
       data-selected={selected || undefined}
-      onClick={onSelect}
+      onClick={
+        onSelect
+          ? (e) => {
+              // Arm/disarm only, never bubble to the cell's tap-to-place
+              // handler: tapping an item inside a target cell would otherwise
+              // both place it AND re-arm a fresh pick (4.4-3 double-fire).
+              e.stopPropagation();
+              onSelect();
+            }
+          : undefined
+      }
     >
       {renderItemContent()}
     </div>

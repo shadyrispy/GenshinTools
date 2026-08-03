@@ -54,22 +54,3 @@ export function useMediaQuery(query: string): boolean {
 export function useIsTouch(): boolean {
   return useMediaQuery("(hover: none)");
 }
-
-/**
- * Tailwind `sm` breakpoint in pixels. Anything narrower is treated as "mobile"
- * so that JS-side layout decisions stay in sync with `max-sm:` CSS variants.
- */
-export const MOBILE_BREAKPOINT = 640;
-
-/**
- * useIsMobile - Returns true on viewports narrower than the Tailwind `sm`
- * breakpoint. Prefer CSS (`max-sm:`) when possible; use this only when the
- * layout decision cannot be expressed in CSS (e.g. rendering a card list
- * instead of a table, or swapping a Dialog for a Drawer).
- *
- * @example
- * const isMobile = useIsMobile();
- */
-export function useIsMobile(): boolean {
-  return useMediaQuery(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
-}

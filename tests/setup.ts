@@ -9,7 +9,7 @@ afterEach(() => {
   cleanup();
 });
 
-// Mock window.matchMedia (required for useIsMobile hook and Radix components)
+// Mock window.matchMedia (required for useMediaQuery/useIsTouch hooks and Radix components)
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({

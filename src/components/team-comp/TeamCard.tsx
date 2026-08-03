@@ -201,7 +201,12 @@ export const TeamCard = memo(
             }
             placeholder={t.ui("teamComp.teamName")}
             onPointerDown={(e) => e.stopPropagation()}
-            className="font-semibold !text-xs xl:!text-sm bg-transparent border-none px-1.5 xl:px-2 h-6 xl:h-7 focus-visible:ring-1 text-foreground placeholder:text-muted-foreground flex-1 min-w-0"
+            // Sensors listen to mousedown (MouseSensor) / touchstart
+            // (TouchSensor), not pointerdown — stop those too so dragging
+            // over the input to select text can never start a card drag.
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            className="font-semibold !text-xs xl:!text-sm bg-transparent border-none px-1.5 xl:px-2 h-6 xl:h-7 focus-visible:ring-1 text-foreground placeholder:text-muted-foreground flex-1 min-w-0 touch-pan-y"
           />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
