@@ -17,12 +17,12 @@ import { useDndSensors } from "@/hooks/useDndSensors";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { haptic } from "@/lib/haptics";
 import { type LayoutMode, TierLayout } from "./TierLayout";
-import { useTapToPlace } from "./useTapToPlace";
 import {
   findAnchorNeighbor,
   type TierGroupConfig,
   type TierItemData,
 } from "./tierTableTypes";
+import { useTapToPlace } from "./useTapToPlace";
 
 /**
  * Simplified TierTable props - minimal interface for tier list implementations.

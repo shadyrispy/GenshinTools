@@ -18,7 +18,6 @@ import { OwnedOnlyTooltip } from "@/components/shared/OwnedOnlyTooltip";
 import { WeaponTooltip } from "@/components/shared/WeaponTooltip";
 import { downloadTierListImage } from "@/components/tier-list/downloadTierListImage";
 import { SimpleTierListManagerDialog } from "@/components/tier-list/SimpleTierListManagerDialog";
-import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import { TierCustomizationDialog } from "@/components/tier-list/TierCustomizationDialog";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type { TierGroupConfig } from "@/components/tier-list/tierTableTypes";
@@ -59,6 +58,7 @@ import {
   loadPresetPayload,
 } from "@/lib/presetLoader";
 import { getSortedWeaponSecondaryStats } from "@/lib/utils";
+import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import {
   selectActiveTierAssignments,
   selectActiveTierAuthor,

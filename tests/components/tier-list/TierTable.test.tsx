@@ -1,10 +1,10 @@
+import { fireEvent } from "@testing-library/react";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type {
   TierGroupConfig,
   TierItemData,
 } from "@/components/tier-list/tierTableTypes";
 import type { Tier } from "@/data/enums";
-import { fireEvent } from "@testing-library/react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { render } from "../../utils/render";
 

@@ -3,7 +3,7 @@ import { ClearAllControl } from "@/components/shared/ClearAllControl";
 import type { ControlHandle } from "@/components/shared/controlHandle";
 import { ExportControl } from "@/components/shared/ExportControl";
 import { ImportControl } from "@/components/shared/ImportControl";
-import type { TierListData, PresetOption } from "@/data/types";
+import type { PresetOption, TierListData } from "@/data/types";
 
 /**
  * The three ref-based control dialogs shared by every tier-list view. The

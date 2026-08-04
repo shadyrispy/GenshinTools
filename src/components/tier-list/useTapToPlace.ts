@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Tier } from "@/data/enums";
 import type { TierItemData } from "@/components/tier-list/tierTableTypes";
+import type { Tier } from "@/data/enums";
 
 interface UseTapToPlaceOptions<T extends TierItemData> {
   /** Only active on coarse pointers; on desktop this is a no-op. */

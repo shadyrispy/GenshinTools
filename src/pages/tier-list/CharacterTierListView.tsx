@@ -21,7 +21,6 @@ import { OwnedOnlyTooltip } from "@/components/shared/OwnedOnlyTooltip";
 import { downloadTierListImage } from "@/components/tier-list/downloadTierListImage";
 import { TierCustomizationDialog } from "@/components/tier-list/TierCustomizationDialog";
 import { TierListManagerDialog } from "@/components/tier-list/TierListManagerDialog";
-import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type { TierGroupConfig } from "@/components/tier-list/tierTableTypes";
 import {
@@ -62,6 +61,7 @@ import {
   loadPresetMetadata,
   loadPresetPayload,
 } from "@/lib/presetLoader";
+import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import {
   selectActiveTierAssignments,
   selectActiveTierAuthor,

@@ -15,7 +15,6 @@ import type { ControlHandle } from "@/components/shared/controlHandle";
 import { downloadTierListImage } from "@/components/tier-list/downloadTierListImage";
 import { SimpleTierListManagerDialog } from "@/components/tier-list/SimpleTierListManagerDialog";
 import { TierCustomizationDialog } from "@/components/tier-list/TierCustomizationDialog";
-import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import { TierTable } from "@/components/tier-list/TierTable";
 import type { TierGroupConfig } from "@/components/tier-list/tierTableTypes";
 import {
@@ -44,6 +43,7 @@ import type {
   TierCustomization,
   TierListData,
 } from "@/data/types";
+import { TierListDialogs } from "@/pages/tier-list/TierListDialogs";
 import {
   selectActiveTierAssignments,
   selectActiveTierAuthor,
